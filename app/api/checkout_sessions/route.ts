@@ -2,33 +2,32 @@ import { NextResponse } from 'next/server'
 import { headers } from 'next/headers'
 import { stripe } from '../../../lib/stripe' // Убедись, что путь к stripe.ts правильный
 
-// === ВРЕМЕННЫЙ СЛОВАРЬ ДЛЯ ТЕСТОВ ===
-// ПОМЕТКА (TODO): Сейчас ВСЕ варианты используют Price ID от Скорпиона.
-// Когда создашь новые товары в Stripe, просто замени эти ID на новые.
+// === STRIPE PRICE IDs FOR BMX SCOOTERS ===
+// TODO: Replace with actual Stripe Price IDs when created
 const STRIPE_PRICES: Record<string, { prod: string, dev: string }> = {
-    scorpion: { 
-        prod: 'price_1T4eesHSVM2lsj0JF3QX4aKI', 
+    'black': { 
+        prod: 'price_1T4eesHSVM2lsj0JF3QX4aKI', // ID для черного
         dev: 'price_1T4by9FxNbQ4QwoifKmO4gxC' 
     },
-    cobra: { 
-        prod: 'price_1T4eesHSVM2lsj0JF3QX4aKI', // TODO: Заменить на ID Кобры
-        dev: 'price_1T4by9FxNbQ4QwoifKmO4gxC'  // TODO: Заменить на тестовый ID Кобры
+    'oilslick': { 
+        prod: 'price_1T4eesHSVM2lsj0JF3QX4aKI', // ID для Oil Slick
+        dev: 'price_1T4by9FxNbQ4QwoifKmO4gxC' 
     },
-    tiger: { 
-        prod: 'price_1T4eesHSVM2lsj0JF3QX4aKI', // TODO: Заменить на ID Тигра
-        dev: 'price_1T4by9FxNbQ4QwoifKmO4gxC'  
+    'red': { 
+        prod: 'price_1T4eesHSVM2lsj0JF3QX4aKI', // ID для красного
+        dev: 'price_1T4by9FxNbQ4QwoifKmO4gxC' 
     },
-    yellow: { 
-        prod: 'price_1T4eesHSVM2lsj0JF3QX4aKI', // TODO: Заменить на ID Желтого
-        dev: 'price_1T4by9FxNbQ4QwoifKmO4gxC'  
+    'street-pro': { 
+        prod: 'price_1T4eesHSVM2lsj0JF3QX4aKI', // TODO: Replace with Street Pro price ID
+        dev: 'price_1T4by9FxNbQ4QwoifKmO4gxC'   // TODO: Replace with test Street Pro price ID
     },
-    green: { 
-        prod: 'price_1T4eesHSVM2lsj0JF3QX4aKI', // TODO: Заменить на ID Зеленого
-        dev: 'price_1T4by9FxNbQ4QwoifKmO4gxC'  
+    'bmx-stunt': { 
+        prod: 'price_1T4eesHSVM2lsj0JF3QX4aKI', // TODO: Replace with BMX Stunt price ID
+        dev: 'price_1T4by9FxNbQ4QwoifKmO4gxC'   // TODO: Replace with test BMX Stunt price ID
     },
-    red: { 
-        prod: 'price_1T4eesHSVM2lsj0JF3QX4aKI', // TODO: Заменить на ID Красного
-        dev: 'price_1T4by9FxNbQ4QwoifKmO4gxC'  
+    'urban-lite': { 
+        prod: 'price_1T4eesHSVM2lsj0JF3QX4aKI', // TODO: Replace with Urban Lite price ID
+        dev: 'price_1T4by9FxNbQ4QwoifKmO4gxC'   // TODO: Replace with test Urban Lite price ID
     }
 };
 
@@ -41,18 +40,18 @@ export async function POST(request: Request) {
         const formData = await request.formData()
         const quantity = parseInt(formData.get('quantity') as string || '1', 10)
         
-        // Получаем ID выбранного бальзама из формы (по умолчанию scorpion)
-        const variantId = formData.get('variantId') as string || 'scorpion'
+        // Get selected scooter variant ID from form (default to street-pro)
+        const variantId = formData.get('variantId') as string || 'street-pro'
 
         const refererUrl = new URL(referer)
         const ttAccount = refererUrl.searchParams.get('tt_account')
 
-        // Формируем URL для успешной и отмененной оплаты
-        const successUrl = new URL(`${origin}/lp/scorpion-balm/success`)
+        // Form URLs for successful and cancelled payment
+        const successUrl = new URL(`${origin}/lp/mini-bmx-scooters/success`)
         successUrl.searchParams.set('session_id', '{CHECKOUT_SESSION_ID}')
         if (ttAccount) successUrl.searchParams.set('tt_account', ttAccount)
 
-        const cancelUrl = new URL(`${origin}/lp/scorpion-balm/failure`)
+        const cancelUrl = new URL(`${origin}/lp/mini-bmx-scooters/failure`)
         if (ttAccount) cancelUrl.searchParams.set('tt_account', ttAccount)
 
         // Выбираем Price ID в зависимости от среды (dev/prod) и товара
@@ -81,9 +80,7 @@ export async function POST(request: Request) {
             locale: 'pl',
             metadata: {
                 ...(ttAccount && { tt_account: ttAccount }),
-                // Мы передаем реальный variantId в метадату. 
-                // Даже если товар в Stripe называется "Скорпион", 
-                // в админке ты увидишь, что клиент нажимал на "Кобру".
+                // Pass the actual variantId to metadata
                 selected_variant: variantId 
             },
         })

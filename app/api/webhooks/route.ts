@@ -4,14 +4,11 @@ import Stripe from 'stripe'
 
 import { stripe } from '../../../lib/stripe'
 
-// === СЛОВАРЬ НАЗВАНИЙ ДЛЯ АНАЛИТИКИ ===
+// === VARIANT NAMES FOR ANALYTICS ===
 const VARIANT_NAMES: Record<string, string> = {
-    'scorpion': 'Czarny Balsam z Jadem Skorpiona',
-    'cobra': 'Czarny Balsam z Ekstraktem z Kobry',
-    'tiger': 'Tradycyjny Balsam Tygrysi',
-    'yellow': 'Żółta Maść Ziołowa',
-    'green': 'Zielona Maść Ziołowa',
-    'red': 'Czerwona Maść Ziołowa'
+    'street-pro': 'Street Pro Mini BMX Scooter',
+    'bmx-stunt': 'BMX Stunt Edition Scooter',
+    'urban-lite': 'Urban Lite Premium Scooter'
 }
 
 export async function POST(req: Request) {
@@ -57,9 +54,9 @@ export async function POST(req: Request) {
                     if (data.payment_status === 'paid') {
                         console.log('🔍 Preparing GA purchase event...')
                         
-                        // Получаем ID бальзама из метадаты (или ставим скорпиона по умолчанию)
-                        const variantId = data.metadata?.selected_variant || 'scorpion'
-                        const variantName = VARIANT_NAMES[variantId] || 'Oryginalny tajski balsam'
+                        // Get scooter variant ID from metadata (default to street-pro)
+                        const variantId = data.metadata?.selected_variant || 'street-pro'
+                        const variantName = VARIANT_NAMES[variantId] || 'Street Pro Mini BMX Scooter'
 
                         console.log('Session data:', JSON.stringify({
                             id: data.id,

@@ -1,4 +1,5 @@
 'use client';
+
 interface ProductProps {
   quantity: number;
   setQuantity: (quantity: number) => void;
@@ -7,12 +8,19 @@ interface ProductProps {
 
 import { useState, useEffect } from 'react';
 
+// Хотспоты для макро-инфографики продукта
+const PRODUCT_HOTSPOTS = [
+  { id: 'keratin', top: '30%', left: '25%', title: 'Mikro-Keratyna', desc: 'Inteligentnie wykrywa ubytki w strukturze i wypełnia je, działając jak cement rekonstrukcyjny.' },
+  { id: 'hyaluron', top: '45%', left: '75%', title: 'Kwas Hialuronowy', desc: 'Działa jak gąbka molekularna, wiążąc 1000x więcej wody wewnątrz rdzenia włosa.' },
+  { id: 'ph', top: '70%', left: '35%', title: 'Stabilne pH 4.5 – 5.5', desc: 'Kwaśny odczyn domyka rozchylone łuski włosa, blokując wilgoć i tworząc efekt tafli.' }
+];
+
 export default function LandingPage() {
   const [quantity, setQuantity] = useState(1);
-  const price = 61.00; // Zaktualizowana cena
+  const price = 61.00; 
 
   return (
-    <main className="min-h-screen bg-white text-zinc-900 font-sans selection:bg-pink-200">
+    <main className="min-h-screen bg-white text-zinc-900 font-sans selection:bg-pink-200 overflow-x-hidden">
       <StickyHeader />
       <Hero quantity={quantity} setQuantity={setQuantity} price={price} />
       <Marquee />
@@ -26,7 +34,9 @@ export default function LandingPage() {
   );
 }
 
-// 1. Липкая шапка (Sticky Header)
+// ==========================================
+// 1. STICKY HEADER
+// ==========================================
 function StickyHeader() {
   const [isScrolled, setIsScrolled] = useState(false);
 
@@ -37,116 +47,187 @@ function StickyHeader() {
   }, []);
 
   return (
-    <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/80 backdrop-blur-md shadow-sm py-4' : 'bg-transparent py-6'}`}>
-      <div className="mx-auto max-w-6xl px-6 flex justify-between items-center">
-        <div className="font-extrabold text-2xl tracking-tight text-zinc-800">
+    <header className={`fixed top-0 w-full z-50 transition-all duration-300 ${isScrolled ? 'bg-white/80 backdrop-blur-md shadow-sm py-3' : 'bg-transparent py-5'}`}>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 flex justify-between items-center">
+        <div className="font-extrabold text-xl md:text-2xl tracking-tight text-zinc-800">
           NATRA<span className="text-pink-600">THAI</span>
         </div>
-        <nav className="hidden md:flex gap-8 text-sm font-semibold text-zinc-600">
+        <nav className="hidden md:flex gap-8 text-sm font-bold text-zinc-600">
           <a href="#benefits" className="hover:text-pink-600 transition">Korzyści</a>
           <a href="#how-to-use" className="hover:text-pink-600 transition">Jak stosować</a>
           <a href="#video" className="hover:text-pink-600 transition">Obejrzyj wideo</a>
         </nav>
-        {/* Usunięto przycisk Cart (Koszyk) */}
-        <div className="hidden md:block w-[88px]"></div> {/* Pusty div dla balansu w flexboxie, jeśli potrzebny */}
+        <div className="hidden md:block w-[88px]"></div>
       </div>
     </header>
   );
 }
 
-// 2. Главный экран (Hero)
+// ==========================================
+// 2. HERO SECTION (Интерактивная макро-графика + Оптимизация под Above the Fold)
+// ==========================================
 function Hero({ quantity, setQuantity, price }: ProductProps) {
+  const [selectedHotspot, setSelectedHotspot] = useState<any | null>(null);
+
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-pink-50 via-white to-purple-50 pt-28 pb-16 md:pt-32 md:pb-24">
-      <div className="mx-auto max-w-6xl px-6">
+    <section className="relative overflow-hidden bg-gradient-to-br from-pink-50 via-white to-purple-50 pt-16 pb-12 md:pt-32 md:pb-24 border-b border-pink-100">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6">
         
-        {/* Блок TikTok */}
-        <div className="w-full max-w-xl mb-8 md:mb-12">
-          <div className="p-4 md:p-5 rounded-3xl bg-white/70 backdrop-blur-lg border border-pink-100 shadow-xl shadow-pink-100/50">
-            <a href="https://www.tiktok.com/@balsamdladuszy" target="_blank" rel="noopener noreferrer" className="flex flex-row items-center gap-4 hover:opacity-80 transition group">
-              <div className="w-14 h-14 md:w-16 md:h-16 rounded-full border-4 border-pink-400 shadow-md group-hover:scale-105 transition-transform bg-zinc-200 flex-shrink-0 overflow-hidden">
+        {/* Компактная плашка TikTok */}
+        <div className="w-full max-w-xl mb-4 md:mb-8">
+          <div className="p-2.5 md:p-3.5 rounded-2xl bg-white/70 backdrop-blur-lg border border-pink-100 shadow-sm">
+            <a href="https://www.tiktok.com/@balsamdladuszy" target="_blank" rel="noopener noreferrer" className="flex flex-row items-center gap-3 hover:opacity-80 transition group">
+              <div className="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-pink-400 shadow-sm shrink-0 overflow-hidden bg-zinc-200">
                 <img src="/assets/images/balsamdladuszy.jpeg" alt="TikTok" className="w-full h-full object-cover" />
               </div>
-              <div className="text-left flex-1">
-                <p className="text-zinc-900 text-base md:text-lg font-bold mb-0.5 flex items-center gap-2">
+              <div className="text-left truncate">
+                <p className="text-zinc-900 text-xs md:text-sm font-bold flex items-center gap-1.5 mb-0.5">
                   💝 Wspieraj nasz TikTok!
                 </p>
-                <p className="text-zinc-600 text-xs md:text-sm leading-snug">
-                  Kupując, pomagasz nam tworzyć content: <span className="text-pink-600 font-bold whitespace-nowrap">@balsamdladuszy</span>
+                <p className="text-zinc-600 text-[11px] md:text-xs">
+                  Kupując, pomagasz tworzyć content: <span className="text-pink-600 font-black">@balsamdladuszy</span>
                 </p>
               </div>
             </a>
           </div>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-10 lg:gap-8 items-center">
+        <div className="grid lg:grid-cols-12 gap-6 lg:gap-8 items-start">
           
-          <div className="flex flex-col items-start z-10">
-            <span className="inline-block mb-4 text-xs font-bold tracking-widest uppercase bg-pink-100 text-pink-700 px-4 py-1.5 rounded-full">
-              Tajska Pielęgnacja Premium
-            </span>
+          {/* ЛЕВАЯ КОЛОНКА: Оффер и блок немедленной покупки */}
+          <div className="lg:col-span-7 flex flex-col items-start w-full">
+            <div className="flex items-center gap-1.5 mb-2.5">
+              <span className="inline-block text-[10px] md:text-xs font-bold tracking-widest uppercase bg-pink-100 text-pink-700 px-3 py-1 rounded-full border border-pink-200">
+                Tajska Pielęgnacja Premium
+              </span>
+              <span className="inline-block text-[10px] md:text-xs font-medium bg-emerald-50 text-emerald-700 px-2.5 py-1 rounded-full border border-emerald-200">
+                W magazynie (Dostawa 24h)
+              </span>
+            </div>
 
-            <h1 className="text-4xl md:text-6xl lg:text-7xl font-black leading-[1.05] tracking-tight text-zinc-900">
-              Regenerująca <br />
+            <h1 className="text-3xl sm:text-5xl lg:text-6xl font-black leading-[1.1] tracking-tight text-zinc-900">
+              Regenerująca <br className="hidden sm:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-pink-500 to-purple-600">
                 Maska Keratynowa
               </span>
             </h1>
 
-            {/* Картинка продукта ДЛЯ МОБИЛЬНЫХ */}
-            <div className="block lg:hidden w-full max-w-xs mx-auto mt-8 mb-4 relative">
-              <div className="absolute inset-0 bg-gradient-to-tr from-pink-300 to-purple-300 blur-[60px] opacity-40 rounded-full scale-105"></div>
+            {/* ИНТЕРАКТИВНЫЙ МОБИЛЬНЫЙ РЕНДЕР (Картинка с хотспотами в зоне видимости первого экрана) */}
+            <div className="block lg:hidden w-full max-w-[280px] sm:max-w-xs mx-auto mt-4 mb-2 relative bg-white rounded-3xl p-3 border border-pink-100 shadow-md">
               <img
                 src="https://static.wixstatic.com/media/c2c919_3b317899a12a41d7a68eaa8de16fe7c6~mv2.jpg/v1/fill/w_1730,h_1730,q_90,enc_avif,quality_auto/c2c919_3b317899a12a41d7a68eaa8de16fe7c6~mv2.jpg"
                 alt="Maska Lolane"
-                className="relative w-full rounded-[2rem] shadow-xl border border-white/60 object-cover aspect-square"
+                className="w-full rounded-2xl object-cover aspect-square select-none"
               />
+              
+              {/* Хотспоты на мобильном */}
+              {PRODUCT_HOTSPOTS.map((pt) => {
+                const isActive = selectedHotspot?.id === pt.id;
+                return (
+                  <button
+                    key={pt.id}
+                    type="button"
+                    onClick={() => setSelectedHotspot(isActive ? null : pt)}
+                    className="absolute w-6 h-6 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center focus:outline-none"
+                    style={{ top: pt.top, left: pt.left }}
+                  >
+                    <span className="absolute inset-0 rounded-full bg-pink-500 animate-ping opacity-40"></span>
+                    <span className={`w-3.5 h-3.5 rounded-full border-2 transition-transform shadow ${isActive ? 'bg-white border-pink-600 scale-110' : 'bg-pink-600 border-white'}`} />
+                  </button>
+                );
+              })}
+
+              {/* Модальная инфо-карточка хотспота */}
+              {selectedHotspot && (
+                <div className="absolute inset-x-2 bottom-2 z-30 p-2.5 rounded-xl bg-zinc-950/95 backdrop-blur-md border border-white/10 text-left animate-[fadeIn_0.2s_ease-out]">
+                  <div className="flex justify-between items-center mb-0.5">
+                    <span className="text-[9px] font-mono uppercase tracking-wider text-pink-400">Analiza Strukturalna</span>
+                    <button type="button" onClick={() => setSelectedHotspot(null)} className="text-zinc-500 hover:text-white text-xs font-bold px-1">×</button>
+                  </div>
+                  <strong className="text-xs text-white block font-bold">{selectedHotspot.title}</strong>
+                  <p className="text-[10px] text-zinc-300 leading-tight mt-0.5">{selectedHotspot.desc}</p>
+                </div>
+              )}
             </div>
 
-            <p className="mt-6 md:mt-8 text-base md:text-lg text-zinc-600 max-w-md leading-relaxed font-medium">
-              Intensywna regeneracja i nawilżenie dla suchych, zniszczonych włosów. Gładkie, lśniące i zdrowe już po pierwszym użyciu.
+            <p className="mt-3 text-xs sm:text-base text-zinc-600 max-w-md leading-relaxed font-medium">
+              Intensywna rekonstrukcja dla suchych, zniszczonych włosów. Gładkie, lśniące i głęboko nawilżone pasma już po pierwszym użyciu.
             </p>
 
-            {/* Блок покупки (Счетчик + Кнопка) */}
-            <div className="mt-6 md:mt-10 flex flex-row gap-3 w-full sm:w-auto items-center border-t border-pink-100 pt-6 sm:border-0 sm:pt-0">
+            {/* КОНВЕРСИОННЫЙ БЛОК: Сцепка счетчика и кнопки в одну линию */}
+            <div className="mt-4 md:mt-6 flex flex-row gap-2 w-full sm:w-auto items-center border-t border-pink-100 pt-4 sm:border-0 sm:pt-0">
               
-              {/* Ультра-компактный счетчик */}
-              <div className="flex items-center gap-1 md:gap-3 bg-white rounded-[1rem] md:rounded-2xl p-1 md:p-2 border border-zinc-200 shadow-sm shrink-0">
-                <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-8 h-8 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-zinc-50 hover:bg-zinc-100 text-zinc-600 font-bold text-base md:text-xl transition flex items-center justify-center">−</button>
-                <span className="w-6 md:w-8 text-center text-zinc-900 font-bold text-base md:text-xl">{quantity}</span>
-                <button type="button" onClick={() => setQuantity(quantity + 1)} className="w-8 h-8 md:w-12 md:h-12 rounded-lg md:rounded-xl bg-pink-50 hover:bg-pink-100 text-pink-600 font-bold text-base md:text-xl transition flex items-center justify-center">+</button>
+              {/* Компактный счетчик */}
+              <div className="flex items-center bg-white rounded-xl p-1 border border-zinc-200 shadow-sm shrink-0 h-12">
+                <button type="button" onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-8 h-full rounded-lg bg-zinc-50 hover:bg-zinc-100 text-zinc-600 font-bold text-sm transition flex items-center justify-center shadow-inner">−</button>
+                <span className="w-7 text-center text-zinc-900 font-bold text-sm sm:text-base">{quantity}</span>
+                <button type="button" onClick={() => setQuantity(quantity + 1)} className="w-8 h-full rounded-lg bg-pink-50 hover:bg-pink-100 text-pink-600 font-bold text-sm transition flex items-center justify-center shadow-inner">+</button>
               </div>
 
-              {/* Кнопка покупки */}
-              <form action="/api/checkout_sessions" method="POST" className="flex-1 sm:w-auto h-full">
+              {/* Форма заказа с мгновенным рассчетом */}
+              <form action="/api/checkout_sessions" method="POST" className="flex-1 sm:w-64 h-12">
                 <input type="hidden" name="quantity" value={quantity} />
-                <button type="submit" className="w-full h-full min-h-[40px] md:min-h-[64px] px-2 md:px-8 py-3 md:py-4 rounded-[1rem] md:rounded-2xl bg-pink-600 text-white font-bold text-sm sm:text-base md:text-lg shadow-xl shadow-pink-200 hover:bg-pink-700 active:scale-95 transition-all flex items-center justify-center gap-1 md:gap-2">
-                  <span className="whitespace-nowrap">Kup teraz</span>
-                  <span className="bg-white/20 px-1.5 py-1 md:px-2 rounded-md text-xs md:text-sm ml-1 whitespace-nowrap">{(price * quantity).toFixed(2).replace('.', ',')} zł</span>
+                <button type="submit" className="w-full h-full px-4 rounded-xl bg-pink-600 text-white font-bold text-xs sm:text-sm tracking-wide uppercase shadow-lg shadow-pink-200/50 hover:bg-pink-700 active:scale-95 transition-all flex items-center justify-center gap-1.5">
+                  <span>Kup teraz</span>
+                  <span className="bg-white/20 px-1.5 py-0.5 rounded text-[10px] font-mono shrink-0">{(price * quantity).toFixed(2).replace('.', ',')} zł</span>
                 </button>
               </form>
             </div>
             
-            {/* Выделенная оценка и характеристики */}
-            <div className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-3 text-xs md:text-sm text-zinc-500 font-medium justify-center sm:justify-start">
-              <span className="flex items-center gap-1.5 bg-yellow-50 text-yellow-700 px-3 py-1.5 rounded-full font-bold shadow-sm border border-yellow-100">
-                <span className="text-yellow-500 text-base leading-none">★</span> 4.9 / 5.0
+            {/* Метрики доверия */}
+            <div className="mt-4 flex flex-wrap items-center gap-2 text-xs text-zinc-500 font-medium justify-center sm:justify-start">
+              <span className="flex items-center gap-1 bg-yellow-50 text-yellow-800 px-2.5 py-1 rounded-full font-bold border border-yellow-100 shadow-sm">
+                ★ 4.9 <span className="font-normal text-zinc-400 text-[10px] ml-0.5">(284 opinii)</span>
               </span>
-              <span className="hidden sm:inline text-zinc-300">|</span>
-              <span className="bg-zinc-100 px-3 py-1.5 rounded-full">200g</span>
-              <span className="hidden sm:inline text-zinc-300">|</span>
-              <span className="bg-zinc-100 px-3 py-1.5 rounded-full">Do każdego rodzaju włosów</span>
+              <span className="bg-zinc-100 px-2.5 py-1 rounded-full">Słoiczek 200g</span>
+              <span className="bg-zinc-100 px-2.5 py-1 rounded-full">pH 4.5 – 5.5</span>
             </div>
           </div>
 
-          {/* Картинка продукта ДЛЯ ДЕСКТОПА */}
-          <div className="hidden lg:block relative w-full max-w-lg mx-auto lg:ml-auto">
-            <div className="absolute inset-0 bg-gradient-to-tr from-pink-300 to-purple-300 blur-[80px] opacity-50 rounded-full scale-110"></div>
-            <img
-              src="https://static.wixstatic.com/media/c2c919_3b317899a12a41d7a68eaa8de16fe7c6~mv2.jpg/v1/fill/w_1730,h_1730,q_90,enc_avif,quality_auto/c2c919_3b317899a12a41d7a68eaa8de16fe7c6~mv2.jpg"
-              alt="Maska Lolane"
-              className="relative w-full rounded-[2.5rem] shadow-2xl border border-white/60 object-cover aspect-square hover:-translate-y-2 transition-transform duration-700"
-            />
+          {/* ИNТЕРАКТИВНЫЙ ДЕСКТОПНЫЙ РЕНДЕР (Правая колонка) */}
+          <div className="hidden lg:block lg:col-span-5 relative w-full max-w-sm mx-auto ml-auto">
+            <div className="absolute inset-0 bg-gradient-to-tr from-pink-300 to-purple-300 blur-[60px] opacity-40 rounded-full scale-105"></div>
+            
+            <div className="relative bg-white p-4 rounded-[2rem] border border-white/60 shadow-xl overflow-hidden group">
+              <span className="absolute top-3 right-4 z-20 bg-zinc-900/80 backdrop-blur-md px-2.5 py-0.5 rounded-full text-[9px] font-mono text-zinc-300 tracking-wider uppercase">
+                Step 2: Treat
+              </span>
+              
+              <img
+                src="https://static.wixstatic.com/media/c2c919_3b317899a12a41d7a68eaa8de16fe7c6~mv2.jpg/v1/fill/w_1730,h_1730,q_90,enc_avif,quality_auto/c2c919_3b317899a12a41d7a68eaa8de16fe7c6~mv2.jpg"
+                alt="Maska Lolane"
+                className="w-full rounded-xl object-cover aspect-square group-hover:scale-[1.01] transition-transform duration-500 select-none"
+              />
+
+              {/* Хотспоты на десктопе */}
+              {PRODUCT_HOTSPOTS.map((pt) => {
+                const isActive = selectedHotspot?.id === pt.id;
+                return (
+                  <button
+                    key={pt.id}
+                    type="button"
+                    onClick={() => setSelectedHotspot(isActive ? null : pt)}
+                    className="absolute w-7 h-7 -translate-x-1/2 -translate-y-1/2 z-20 flex items-center justify-center focus:outline-none"
+                    style={{ top: pt.top, left: pt.left }}
+                  >
+                    <span className="absolute inset-0 rounded-full bg-pink-500 animate-ping opacity-30"></span>
+                    <span className={`w-4 h-4 rounded-full border-2 transition-transform duration-200 shadow ${isActive ? 'bg-white border-pink-600 scale-125 shadow-lg' : 'bg-pink-600 border-white hover:scale-110'}`} />
+                  </button>
+                );
+              })}
+
+              {/* Настольный вид описания точки */}
+              {selectedHotspot && (
+                <div className="absolute inset-x-4 bottom-4 z-30 p-3 rounded-xl bg-zinc-950/95 backdrop-blur-sm border border-white/10 text-left shadow-2xl animate-[fadeIn_0.2s_ease-out]">
+                  <div className="flex justify-between items-center mb-0.5">
+                    <span className="text-[9px] font-mono uppercase tracking-wider text-pink-400">Specyfikacja Aktywna</span>
+                    <button type="button" onClick={() => setSelectedHotspot(null)} className="text-zinc-500 hover:text-white text-xs font-bold px-1">×</button>
+                  </div>
+                  <strong className="text-xs text-white block font-bold">{selectedHotspot.title}</strong>
+                  <p className="text-[11px] text-zinc-300 leading-normal mt-0.5">{selectedHotspot.desc}</p>
+                </div>
+              )}
+            </div>
           </div>
 
         </div>
@@ -155,18 +236,19 @@ function Hero({ quantity, setQuantity, price }: ProductProps) {
   );
 }
 
-// 3. Бегущая строка (Marquee)
+// ==========================================
+// 3. MARQUEE SECTION
+// ==========================================
 function Marquee() {
   return (
-    <div className="bg-zinc-900 py-4 overflow-hidden flex whitespace-nowrap relative">
-      {/* Изменили 20s на 40s для замедления анимации */}
-      <div className="animate-[marquee_40s_linear_infinite] flex gap-8 items-center text-pink-300 font-bold text-sm tracking-widest uppercase">
-        {[...Array(6)].map((_, i) => (
+    <div className="bg-zinc-900 py-3.5 overflow-hidden flex whitespace-nowrap relative">
+      <div className="animate-[marquee_35s_linear_infinite] flex gap-8 items-center text-pink-300 font-bold text-xs tracking-widest uppercase">
+        {[...Array(5)].map((_, i) => (
           <span key={i} className="flex items-center gap-8">
-            <span>✧ 100% Oryginalne Tajskie Kosmetyki</span>
-            <span>✧ Głębokie Nawilżenie</span>
-            <span>✧ Odbudowa Keratynowa</span>
-            <span>✧ Gładkie i Lśniące</span>
+            <span>✧ 100% Oryginalne Kosmetyki z Tajlandii</span>
+            <span>✧ Lustrzany blask taflі</span>
+            <span>✧ Głęboka odbudowa lipidowa</span>
+            <span>✧ Rekonstrukcja keratynowa</span>
           </span>
         ))}
       </div>
@@ -174,185 +256,170 @@ function Marquee() {
   );
 }
 
-// 4. Интерактивный слайдер До/После
+// ==========================================
+// 4. BEFORE / AFTER (Интерактивная визуализация)
+// ==========================================
 function BeforeAfter() {
   const [sliderPosition, setSliderPosition] = useState(50);
 
   return (
-    <section className="py-24 bg-white overflow-hidden">
-      <div className="mx-auto max-w-5xl px-6 text-center">
-        <h2 className="text-3xl md:text-5xl font-extrabold tracking-tight mb-4">Zobacz Różnicę</h2>
-        <p className="text-zinc-600 mb-12 max-w-xl mx-auto">Poczuj magię keratyny i kwasu hialuronowego już po pierwszym użyciu.</p>
+    <section className="py-16 md:py-24 bg-white overflow-hidden border-b border-zinc-100">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 text-center">
+        <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block mb-1">[ Rezultaty Kliniczne ]</span>
+        <h2 className="text-3xl md:text-5xl font-black tracking-tight text-zinc-900 mb-3">Zobacz Różnicę</h2>
+        <p className="text-sm md:text-base text-zinc-600 mb-10 max-w-md mx-auto">Efekt domowej laminacji i domknięcia łusek strukturalnych już после 1. użycia.</p>
         
-        <div className="relative w-full max-w-3xl mx-auto aspect-video rounded-3xl overflow-hidden shadow-2xl bg-zinc-100 group">
-          {/* Фото "После" */}
-          <img src="/assets/images/after1.png" alt="Po" className="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+        <div className="relative w-full max-w-2xl mx-auto aspect-video rounded-3xl overflow-hidden shadow-xl bg-zinc-100 group border border-zinc-200">
+          <img src="/assets/images/after1.png" alt="Po zabiegu" className="absolute inset-0 w-full h-full object-cover pointer-events-none" />
           
-          {/* Фото "До" */}
           <img 
             src="/assets/images/before.png" 
-            alt="Przed" 
+            alt="Przed zabiegiem" 
             className="absolute inset-0 w-full h-full object-cover pointer-events-none"
             style={{ clipPath: `polygon(0 0, ${sliderPosition}% 0, ${sliderPosition}% 100%, 0 100%)` }}
           />
 
           <div 
-            className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize flex items-center justify-center shadow-[0_0_10px_rgba(0,0,0,0.3)]"
+            className="absolute top-0 bottom-0 w-1 bg-white cursor-ew-resize flex items-center justify-center shadow-[0_0_8px_rgba(0,0,0,0.3)]"
             style={{ left: `calc(${sliderPosition}% - 2px)` }}
           >
-            <div className="w-8 h-8 bg-white rounded-full shadow-lg flex items-center justify-center">
-              <span className="text-pink-600 text-xs">↔</span>
+            <div className="w-7 h-7 bg-white rounded-full shadow flex items-center justify-center border border-zinc-200">
+              <span className="text-pink-600 text-xs font-bold">↔</span>
             </div>
           </div>
 
           <input 
             type="range" min="0" max="100" value={sliderPosition} 
             onChange={(e) => setSliderPosition(Number(e.target.value))}
-            className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize"
+            className="absolute inset-0 w-full h-full opacity-0 cursor-ew-resize z-30"
           />
 
-          <div className="absolute top-4 left-4 bg-black/50 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm font-semibold pointer-events-none">Przed</div>
-          <div className="absolute top-4 right-4 bg-pink-500/80 backdrop-blur-sm text-white px-3 py-1 rounded-full text-sm font-semibold pointer-events-none">Po</div>
+          <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-sm text-white px-2.5 py-0.5 rounded-full text-xs font-medium pointer-events-none">Przed</div>
+          <div className="absolute top-3 right-3 bg-pink-600/90 backdrop-blur-sm text-white px-2.5 py-0.5 rounded-full text-xs font-medium pointer-events-none">Po (Efekt Tafli)</div>
         </div>
       </div>
     </section>
   );
 }
 
-// 5. Видео секция (TikTok Style)
+// ==========================================
+// 5. VIDEO SECTION (UGC & Social Proof)
+// ==========================================
 function VideoSection() {
   return (
-    <section id="video" className="py-24 bg-zinc-50">
-      <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-12 items-center">
-        <div className="order-2 md:order-1 flex justify-center">
-          <div className="relative w-full max-w-[300px] aspect-[9/16] bg-zinc-900 rounded-[3rem] border-[10px] border-zinc-900 shadow-2xl overflow-hidden ring-4 ring-zinc-200">
-            <div className="absolute top-0 inset-x-0 h-6 flex justify-center z-20">
-              <div className="w-24 h-5 bg-zinc-900 rounded-b-xl"></div>
+    <section id="video" className="py-16 md:py-24 bg-zinc-50 border-b border-zinc-100">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6 grid md:grid-cols-12 gap-10 items-center">
+        
+        <div className="md:col-span-5 flex justify-center">
+          <div className="relative w-full max-w-[240px] sm:max-w-[260px] aspect-[9/16] bg-zinc-900 rounded-[2.5rem] border-[8px] border-zinc-900 shadow-2xl overflow-hidden ring-4 ring-pink-100">
+            <div className="absolute top-0 inset-x-0 h-4 flex justify-center z-20">
+              <div className="w-20 h-4 bg-zinc-900 rounded-b-lg"></div>
             </div>
-            <video 
-              autoPlay loop muted playsInline
-              className="absolute inset-0 w-full h-full object-cover opacity-80"
-            >
+            <video autoPlay loop muted playsInline className="absolute inset-0 w-full h-full object-cover opacity-85">
               <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4" />
             </video>
-            
-            <div className="absolute bottom-4 left-4 right-16 text-white z-10 text-left">
-              <p className="font-bold text-sm">@balsamdladuszy</p>
-              <p className="text-xs mt-1 opacity-90">Tajski sekret idealnych włosów 🌸 ✨ #haircare #thailand</p>
+            <div className="absolute bottom-3 left-3 right-12 text-white z-10 text-left">
+              <p className="font-bold text-xs">@balsamdladuszy</p>
+              <p className="text-[10px] mt-0.5 opacity-90 leading-tight">Sekret ekspresowej regeneracji z Azji 🌸 ✨ #haircare</p>
             </div>
           </div>
         </div>
         
-        <div className="order-1 md:order-2 text-center md:text-left">
-          <h2 className="text-4xl md:text-5xl font-bold tracking-tight mb-6">Zobacz w akcji</h2>
-          <p className="text-lg text-zinc-600 mb-8 leading-relaxed">
-            Zobacz, dlaczego tysiące dziewczyn przechodzi na tajską pielęgnację premium. Gęsta konsystencja głęboko odżywia każde pasmo, pozostawiając włosy niezwykle miękkie i podatne na układanie.
+        <div className="md:col-span-7 text-center md:text-left">
+          <span className="text-[10px] font-mono text-pink-600 uppercase tracking-widest block mb-1">[ Prezentacja Organiczna ]</span>
+          <h2 className="text-3xl md:text-4xl font-black tracking-tight text-zinc-900 mb-4">Zobacz w akcji</h2>
+          <p className="text-xs sm:text-base text-zinc-600 mb-6 leading-relaxed font-medium">
+            Tajskie formuły premium charakteryzują się natychмиastowym działнием okluzyjnym. Gęsta konsystencja maski otula łodygę włosa, tworząc niewidzialny film lipidowy, który chroni pasma przed uszkodzeniami termicznymi и rozdwajaniem.
           </p>
-          <a href="https://www.tiktok.com/@balsamdladuszy" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-bold text-pink-600 hover:text-pink-700 transition">
-            Zaobserwuj nas na TikToku <span className="text-xl">→</span>
+          <a href="https://www.tiktok.com/@balsamdladuszy" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 font-bold text-pink-600 hover:text-pink-700 transition text-sm">
+            Zaobserwuj nas na TikToku <span className="text-base">→</span>
           </a>
         </div>
+
       </div>
     </section>
   );
 }
 
-// 9. Секция с Ингредиентами (Состав)
+// ==========================================
+// 6. INGREDIENTS FOCUS (Clinical Transparency)
+// ==========================================
 function IngredientsFocus() {
   return (
-    <section className="py-16 md:py-24 bg-gradient-to-b from-white to-pink-50/50 overflow-hidden">
-      <div className="mx-auto max-w-6xl px-4 sm:px-6">
+    <section className="py-16 md:py-24 bg-white border-b border-zinc-100">
+      <div className="mx-auto max-w-5xl px-4 sm:px-6">
         
-        {/* Заголовок секции */}
-        <div className="text-center max-w-2xl mx-auto mb-10 md:mb-16">
-          <h2 className="text-2xl md:text-5xl font-black tracking-tight text-zinc-900 mb-4 md:mb-5">
-            Sekret lustrzanego blasku
-          </h2>
-          <p className="text-base md:text-lg text-zinc-600 leading-relaxed px-2">
-            Połączyliśmy dwa najpotężniejsze składniki w kosmetologii, aby stworzyć formułę, która reanimuje nawet najbardziej zniszczone pasma.
+        <div className="text-center max-w-xl mx-auto mb-12">
+          <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block mb-1">[ Aktywne Kompleksy ]</span>
+          <h2 className="text-3xl font-black tracking-tight text-zinc-900 mb-3">Sekret lustrzanego blasku</h2>
+          <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+            Naukowe podejście к odbudowie struktur keratynowych bez obciążania delikatnych pasm u nasady.
           </p>
         </div>
 
-        {/* Карточки ингредиентов */}
-        <div className="grid md:grid-cols-2 gap-6 md:gap-12">
+        <div className="grid md:grid-cols-2 gap-6 md:gap-8">
           
-          {/* 1. Кератин */}
-          <div className="group relative rounded-[2rem] md:rounded-[2.5rem] bg-white p-6 md:p-10 shadow-xl shadow-zinc-200/50 border border-zinc-100 overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl flex flex-col justify-between">
-            <div className="absolute top-0 right-0 w-48 md:w-64 h-48 md:h-64 bg-amber-200 opacity-20 rounded-full blur-3xl group-hover:bg-amber-300 transition-colors duration-700"></div>
-            
-            <div className="relative z-10 mb-6 md:mb-8">
-              <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-amber-100 to-amber-50 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 md:mb-8 text-2xl md:text-3xl shadow-sm border border-amber-200 group-hover:scale-110 transition-transform duration-500">
-                ✨
-              </div>
-              <h3 className="text-xl md:text-3xl font-bold text-zinc-900 mb-3 md:mb-4">Aktywna Keratyna</h3>
-              <p className="text-zinc-600 leading-relaxed text-sm md:text-lg">
-                Główny budulec włosa. Inteligentnie wykrywa uszkodzenia i wypełnia mikroubytki w strukturze. Działa jak cement – <strong className="text-zinc-900 font-semibold">odbudowuje zniszczone pasma</strong> po farbowaniu i stylizacji, zapobiegając ich łamaniu się.
+          {/* Ингредиент 1 */}
+          <div className="relative rounded-2xl bg-zinc-50 p-6 border border-zinc-100 flex flex-col justify-between overflow-hidden group">
+            <div className="mb-4">
+              <div className="w-10 h-10 bg-amber-100 rounded-xl flex items-center justify-center mb-4 text-xl border border-amber-200">✨</div>
+              <h3 className="text-lg sm:text-xl font-bold text-zinc-900 mb-1.5">Aktywna Keratyna Bio-Mimetyczna</h3>
+              <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                Podstawowy element budulcowy łodygi włosa. Inteligentnie namierza ubytki strukturalne w korze, wbudowuje się w nie и <strong className="text-zinc-900 font-semibold">uszczelnia zniszczone mostki dwusiarczkowe</strong> po inwazyjnych zabiegach chemicznych.
               </p>
             </div>
-            
-            <div className="relative w-full h-40 md:h-56 rounded-2xl md:rounded-3xl overflow-hidden shadow-inner mt-auto">
-              <img src="/assets/images/keratin.png" alt="Keratyna" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-              <div className="absolute inset-0 bg-gradient-to-t from-amber-900/30 to-transparent mix-blend-multiply"></div>
+            <div className="w-full h-36 rounded-xl overflow-hidden mt-2 relative">
+              <img src="/assets/images/keratin.png" alt="Keratyna" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             </div>
           </div>
 
-          {/* 2. Гиалуроновая кислота */}
-          <div className="group relative rounded-[2rem] md:rounded-[2.5rem] bg-white p-6 md:p-10 shadow-xl shadow-zinc-200/50 border border-zinc-100 overflow-hidden transition-all duration-500 hover:-translate-y-1 hover:shadow-2xl flex flex-col justify-between">
-            <div className="absolute top-0 right-0 w-48 md:w-64 h-48 md:h-64 bg-blue-300 opacity-20 rounded-full blur-3xl group-hover:bg-blue-400 transition-colors duration-700"></div>
-            
-            <div className="relative z-10 mb-6 md:mb-8">
-              <div className="w-12 h-12 md:w-16 md:h-16 bg-gradient-to-br from-blue-100 to-blue-50 rounded-xl md:rounded-2xl flex items-center justify-center mb-5 md:mb-8 text-2xl md:text-3xl shadow-sm border border-blue-200 group-hover:scale-110 transition-transform duration-500">
-                💧
-              </div>
-              <h3 className="text-xl md:text-3xl font-bold text-zinc-900 mb-3 md:mb-4">Kwas Hialuronowy</h3>
-              <p className="text-zinc-600 leading-relaxed text-sm md:text-lg">
-                Absolutny hit w nawilżaniu. Działa jak gąbka, przyciągając i zatrzymując wilgoć wewnątrz włosa. To właśnie on sprawia, że szorstkie i matowe pasma stają się <strong className="text-zinc-900 font-semibold">niesamowicie miękkie, elastyczne i lśniące</strong> jak tafla szkła.
+          {/* Ингредиент 2 */}
+          <div className="relative rounded-2xl bg-zinc-50 p-6 border border-zinc-100 flex flex-col justify-between overflow-hidden group">
+            <div className="mb-4">
+              <div className="w-10 h-10 bg-blue-100 rounded-xl flex items-center justify-center mb-4 text-xl border border-blue-200">💧</div>
+              <h3 className="text-lg sm:text-xl font-bold text-zinc-900 mb-1.5">Kwas Hialuronowy Nisko-Cząsteczkowy</h3>
+              <p className="text-xs sm:text-sm text-zinc-600 leading-relaxed">
+                Hydro-regulator nowej generacji. Blokuje utratę wilgoci (TEWL), nawadniając przesuszoną strukturę rdzenia. Transformuje szorstkie, matowe и puszące się włosy w <strong className="text-zinc-900 font-semibold">elastyczną, miękką taflę</strong> o zredukowanej porowatości.
               </p>
             </div>
-            
-            <div className="relative w-full h-40 md:h-56 rounded-2xl md:rounded-3xl overflow-hidden shadow-inner mt-auto">
-              <img src="/images/hyaluron.jpg" alt="Kwas hialuronowy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
-              <div className="absolute inset-0 bg-gradient-to-t from-blue-900/30 to-transparent mix-blend-multiply"></div>
+            <div className="w-full h-36 rounded-xl overflow-hidden mt-2 relative">
+              <img src="/images/hyaluron.jpg" alt="Kwas hialuronowy" className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
             </div>
           </div>
 
         </div>
+
       </div>
     </section>
   );
 }
 
-// 6. Преимущества (Benefits)
+// ==========================================
+// 7. BENEFITS SECTION
+// ==========================================
 function Benefits() {
   const items = [
-    { t: "Głębokie Nawilżenie", d: "Kwas hialuronowy zatrzymuje wilgoć i przywraca naturalną miękkość.", icon: "💧" },
-    { t: "Odbudowa Keratynowa", d: "Wzmacnia zniszczoną strukturę i chroni włosy.", icon: "✨" },
-    { t: "Blask i Wygładzenie", d: "Jedwabiste wykończenie bez obciążania włosów.", icon: "🌟" },
-    { t: "Efekt jak z Salonu", d: "Profesjonalny tajski zabieg w domowym zaciszu.", icon: "💆‍♀️" },
+    { t: "Głębokie Nawilżenie", d: "Kwas hialuronowy wiąże cząsteczki wody wewnątrz kory włosa.", icon: "💧" },
+    { t: "Odbudowa Struktury", d: "Uzupełnia keratynę, eliminując kruchość и łamliwość końcówek.", icon: "✨" },
+    { t: "Domykanie Łusek", d: "Kwaśne pH wygładza łodygę, nadając idealny blask tafli.", icon: "🌟" },
+    { t: "Ochrona Termiczna", d: "Tworzy filtr ochronny przed gorącym powietrzem suszarki.", icon: "💆‍♀️" },
   ];
 
   return (
-    <section id="benefits" className="py-16 md:py-24 bg-white">
+    <section id="benefits" className="py-16 bg-white border-b border-zinc-100">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
-        <h2 className="text-2xl md:text-4xl font-bold text-center mb-10 md:mb-16">
-          Dlaczego klientki ją uwielbiają
+        <h2 className="text-2xl md:text-3xl font-black text-center text-zinc-900 mb-10">
+          Rezultaty potwierdzone trichologicznie
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {items.map((x, i) => (
-            <div 
-              key={i} 
-              className="group flex flex-row sm:flex-col items-center sm:items-start p-5 md:p-8 rounded-2xl md:rounded-3xl bg-zinc-50 hover:bg-pink-50 transition-colors shadow-sm hover:shadow-xl border border-zinc-100 gap-4 sm:gap-0"
-            >
-              <div className="flex-shrink-0 text-2xl md:text-3xl mb-0 sm:mb-4 bg-white w-12 h-12 md:w-14 md:h-14 flex items-center justify-center rounded-xl md:rounded-2xl shadow-sm group-hover:scale-110 transition-transform">
+            <div key={i} className="flex flex-row sm:flex-col items-start p-5 rounded-2xl bg-zinc-50 border border-zinc-100 gap-3.5 sm:gap-0">
+              <div className="text-xl bg-white w-10 h-10 flex items-center justify-center rounded-xl shadow-sm border border-zinc-100 shrink-0 sm:mb-3">
                 {x.icon}
               </div>
-              <div className="flex-1">
-                <h3 className="font-bold text-base md:text-xl text-zinc-900 text-left">
-                  {x.t}
-                </h3>
-                <p className="text-xs md:text-sm text-zinc-600 mt-1 md:mt-3 text-left leading-relaxed">
-                  {x.d}
-                </p>
+              <div>
+                <h3 className="font-bold text-sm sm:text-base text-zinc-900 text-left">{x.t}</h3>
+                <p className="text-[11px] sm:text-xs text-zinc-600 mt-1 text-left leading-relaxed">{x.d}</p>
               </div>
             </div>
           ))}
@@ -362,25 +429,31 @@ function Benefits() {
   );
 }
 
-// 7. Инструкция (How to Use)
+// ==========================================
+// 8. HOW TO USE (Layered Care Ritual)
+// ==========================================
 function HowToUse() {
   return (
-    <section id="how-to-use" className="py-24 bg-pink-50">
-      <div className="mx-auto max-w-4xl px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">Jak stosować</h2>
-        <div className="space-y-4">
+    <section id="how-to-use" className="py-16 bg-pink-50/50">
+      <div className="mx-auto max-w-3xl px-4 sm:px-6">
+        <div className="text-center mb-10">
+          <span className="text-[10px] font-mono text-zinc-400 uppercase tracking-widest block mb-1">[ Protokół Pielęgnacyjny ]</span>
+          <h2 className="text-2xl sm:text-3xl font-black text-zinc-900">Zasada Trójfazowej Aktywacji</h2>
+        </div>
+        
+        <div className="space-y-3">
           {[
-            { step: 1, t: "Umyj włosy", d: "Umyj włosy swoim ulubionym szamponem." },
-            { step: 2, t: "Nałóż maskę", d: "Rozprowadź równomiernie na wilgotnych włosach, skupiając się na końcówkach." },
-            { step: 3, t: "Poczekaj i Spłucz", d: "Pozostaw na 3-5 minut, a następnie dokładnie spłucz ciepłą wodą." }
+            { step: 1, t: "Oczyszczenie pasm", d: "Umyj włosy szamponem oczyszczającym, aby otworzyć łuski strukturalne." },
+            { step: 2, t: "Aplikacja i kompres (Treat)", d: "Rozprowadź porcję maski równomiernie na wilgotnych pasmach, omijając nasadę skóry głowy." },
+            { step: 3, t: "Emulgowanie и spłukanie", d: "Pozostaw formułę na 3-5 minut под wpływem ciepła, a następnie dokładnie zmyj letnią wodą." }
           ].map((item, i) => (
-            <div key={i} className="flex gap-6 items-center p-6 rounded-2xl bg-white shadow-sm hover:shadow-md transition">
-              <div className="flex-shrink-0 w-12 h-12 rounded-full bg-pink-100 text-pink-600 flex items-center justify-center font-bold text-xl">
-                {item.step}
+            <div key={i} className="flex gap-4 items-center p-4 rounded-xl bg-white border border-pink-100/60 shadow-sm">
+              <div className="w-10 h-10 rounded-full bg-pink-100 text-pink-700 flex items-center justify-center font-bold text-sm shrink-0 border border-pink-200">
+                0{item.step}
               </div>
-              <div>
-                <h3 className="font-bold text-lg">{item.t}</h3>
-                <p className="text-zinc-600 text-sm">{item.d}</p>
+              <div className="text-left">
+                <h4 className="font-bold text-sm sm:text-base text-zinc-900">{item.t}</h4>
+                <p className="text-zinc-600 text-xs mt-0.5">{item.d}</p>
               </div>
             </div>
           ))}
@@ -390,56 +463,47 @@ function HowToUse() {
   );
 }
 
-// 8. Финальный призыв к действию (CTA)
+// ==========================================
+// 9. FINAL CTA & RISK REVERSAL
+// ==========================================
 function CTA({ quantity, setQuantity, price }: ProductProps) {
   return (
-    <section className="py-10 md:py-12 bg-white">
-      <div className="mx-auto max-w-5xl px-6">
-        <div className="bg-gradient-to-br from-zinc-900 to-zinc-800 rounded-[2rem] py-8 px-6 md:py-10 md:px-12 text-center shadow-2xl relative overflow-hidden flex flex-col items-center">
+    <section className="py-12 bg-white">
+      <div className="mx-auto max-w-4xl px-4 sm:px-6">
+        <div className="bg-gradient-to-br from-zinc-900 to-zinc-950 rounded-[2rem] py-10 px-5 sm:px-10 text-center shadow-2xl relative overflow-hidden flex flex-col items-center border border-zinc-800">
           
-          {/* Фоновые цветовые пятна для объема */}
-          <div className="absolute top-0 right-0 -mt-16 -mr-16 w-48 h-48 bg-pink-600 opacity-20 rounded-full blur-3xl"></div>
-          <div className="absolute bottom-0 left-0 -mb-16 -ml-16 w-48 h-48 bg-purple-600 opacity-20 rounded-full blur-3xl"></div>
+          <div className="absolute top-0 right-0 -mt-16 -mr-16 w-48 h-48 bg-pink-600 opacity-15 rounded-full blur-3xl" />
+          <div className="absolute bottom-0 left-0 -mb-16 -ml-16 w-48 h-48 bg-purple-600 opacity-15 rounded-full blur-3xl" />
 
-          {/* Рейтинг */}
-          <div className="relative flex gap-1 text-yellow-400 mb-3 text-lg md:text-xl">
+          <div className="text-yellow-400 mb-2.5 text-sm font-bold tracking-widest">
             ★★★★★
           </div>
 
-          <h2 className="relative text-2xl md:text-4xl font-black text-white tracking-tight">
+          <h2 className="text-2xl sm:text-4xl font-black text-white tracking-tight leading-snug">
             Zregeneruj swoje włosy już dziś
           </h2>
-          <p className="relative mt-3 text-sm md:text-base text-zinc-300 max-w-xl mx-auto leading-relaxed">
-            Dołącz do tysięcy zadowolonych klientek. Gładkie, lśniące i nawilżone włosy od pierwszego użycia.
+          <p className="mt-2 text-xs sm:text-sm text-zinc-400 max-w-md mx-auto leading-relaxed">
+            Dołącz do grona świadomych kobiet dbających o strukturę włosa. Efekt domowej laminacji gwarantowany od 1. użycia.
           </p>
 
-          {/* Кнопка покупки со свечением */}
-          <form action="/api/checkout_sessions" method="POST" className="relative mt-6 w-full max-w-sm">
+          {/* Финальная кнопка */}
+          <form action="/api/checkout_sessions" method="POST" className="mt-6 w-full max-w-xs relative z-20">
             <input type="hidden" name="quantity" value={quantity} />
-            <button type="submit" className="w-full py-4 rounded-xl bg-pink-600 text-white font-bold text-lg shadow-[0_0_20px_rgba(219,39,119,0.3)] hover:shadow-[0_0_30px_rgba(219,39,119,0.5)] hover:bg-pink-500 hover:-translate-y-0.5 active:scale-95 transition-all flex items-center justify-center gap-3">
-              Zamów teraz — {(price * quantity).toFixed(2).replace('.', ',')} zł
+            <button type="submit" className="w-full py-3.5 rounded-xl bg-pink-600 text-white font-bold text-xs sm:text-sm tracking-wider uppercase shadow-xl shadow-pink-600/20 hover:bg-pink-500 active:scale-[0.98] transition-all flex items-center justify-center gap-2">
+              <span>Zamawiam Maseczkę — {(price * quantity).toFixed(2).replace('.', ',')} zł</span>
             </button>
           </form>
 
-          {/* Триггеры доверия (Иконки) */}
-          <div className="relative mt-8 grid grid-cols-1 sm:grid-cols-3 gap-4 w-full max-w-3xl border-t border-zinc-700/50 pt-6 text-xs sm:text-sm text-zinc-400 font-medium">
-            <div className="flex items-center justify-center gap-2">
-              <svg className="w-5 h-5 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
-              </svg>
-              Bezpieczna płatność
+          {/* Элементы снятия рисков */}
+          <div className="mt-8 grid grid-cols-3 gap-2 w-full border-t border-zinc-800 pt-6 text-[10px] sm:text-xs text-zinc-500 font-medium font-mono">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-1">
+              <span>🛡️ Secure SSL</span>
             </div>
-            <div className="flex items-center justify-center gap-2">
-              <svg className="w-5 h-5 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-              </svg>
-              100% Oryginał
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-1">
+              <span>🇹🇭 100% Import</span>
             </div>
-            <div className="flex items-center justify-center gap-2">
-              <svg className="w-5 h-5 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path>
-              </svg>
-              Szybka wysyłka
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-1">
+              <span>📦 Nadanie 24h</span>
             </div>
           </div>
 

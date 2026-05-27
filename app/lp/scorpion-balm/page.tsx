@@ -2,225 +2,472 @@
 
 import { useState } from 'react';
 
-// === МАССИВ ВСЕХ БАЛЬЗАМОВ ===
+// === МАССИВ ВСЕХ БАЛЬЗАМОВ (Обогащенный для интерактивной инфографики) ===
 const BALM_VARIANTS = [
   {
     id: 'scorpion',
     badge: '🦂 Skorpion',
-    tag: 'Oryginalny tajski balsam',
+    tag: 'Oryginalna Formuła Transdermalna',
     title: 'Czarny Balsam',
     highlight: 'z Jadem Skorpiona',
-    gradient: 'from-red-400 to-orange-400',
-    bgGradient: 'from-red-950 via-zinc-900 to-orange-950',
-    btnGradient: 'from-red-600 to-orange-600',
-    desc: 'Natychmiastowa ulga w bólach mięśni i stawów. Ponad 100 tajskich ziół leczniczych + ekstrakt z jadu skorpiona dla maksymalnej skuteczności.',
+    accentColor: '#ef4444', 
+    gradient: 'from-red-500 to-orange-500',
+    bgGradient: 'from-red-950/40 via-zinc-950 to-orange-950/30',
+    btnGradient: 'from-red-600 hover:from-red-500 to-orange-600',
+    glow: 'rgba(239, 68, 68, 0.35)',
+    desc: 'Natychmiastowa ulga w bólach mięśni i stawów. Ponad 100 tajskich ziół leczniczych + ekstrakt z jadu skorpiona dla maksymalnej prędkości wchłaniania.',
     image: '/assets/images/scorpion-balm.avif',
+    hotspots: [
+      { id: 'cat', top: '25%', left: '30%', title: 'Peptydy Skorpiona', desc: 'Działają jako neuro-przekaźniki, przyspieszając wnikanie ziół głęboko do torebki stawowej.' },
+      { id: 'herb', top: '35%', left: '75%', title: '100+ Dzikich Ziół', desc: 'Synergiczna mieszanka tajskich korzeni o udowodnionym klinicznie działaniu przeciwzapalnym.' },
+      { id: 'base', top: '70%', left: '25%', title: 'Baza Liposomowa', desc: 'Czysty olej kokosowy i wosk pszczeli gwarantują uwalnianie substancji aktywnych przez 4 godziny.' },
+      { id: 'therm', top: '65%', left: '70%', title: 'Termo-Aktywacja', desc: 'Intensywne uczucie głębokiego ciepła rozszerza naczynia krwionośne, dotleniając tkanki.' }
+    ],
+    details: {
+      lead: 'Zapewnia efekt natychmiastowego przełamania bariery naskórkowej, transportując fitoskładniki do warstwy podskórnej.',
+      purity: 'Wolne od sterydów, sztucznych barwników i parabenów. Baza z czystego oleju kokosowego zapobiega zatykaniu porów.',
+      phases: ['3 minuty (Znieczulenie)', '15 minut (Głębokie przekrwienie)', 'do 4 godzin (Regeneracja)']
+    }
   },
   {
     id: 'cobra',
     badge: '🐍 Kobra',
-    tag: 'Czarna Kobra',
+    tag: 'Głęboka Regeneracja Stawów',
     title: 'Czarny Balsam',
     highlight: 'z Ekstraktem z Kobry',
+    accentColor: '#a1a1aa', 
     gradient: 'from-zinc-300 to-zinc-500',
-    bgGradient: 'from-zinc-950 via-zinc-900 to-zinc-800',
-    btnGradient: 'from-zinc-700 to-zinc-900',
+    bgGradient: 'from-zinc-900/50 via-zinc-950 to-zinc-900/40',
+    btnGradient: 'from-zinc-700 hover:from-zinc-600 to-zinc-900',
+    glow: 'rgba(161, 161, 170, 0.25)',
     desc: 'Silna maść rozgrzewająca z ekstraktem z czarnej kobry. Przynosi szybką ulgę przy bólach stawów, napięciu mięśniowym i kontuzjach.',
-    image: '/assets/images/kobra.jpg', 
+    image: '/assets/images/kobra.jpg',
+    hotspots: [
+      { id: 'cat', top: '28%', left: '32%', title: 'Ekstrakt z Kobry', desc: 'Blokuje receptory bólowe w przeciążonych powięziach, dając szybki efekt znieczulający.' },
+      { id: 'herb', top: '40%', left: '72%', title: 'Czarny Sezam i Zioła', desc: 'Wzmacnia strukturę więzadeł i stymuluje naturalną produkcję mazi stawowej.' },
+      { id: 'base', top: '65%', left: '28%', title: 'Głęboka Penetracyjność', desc: 'Mikrocząsteczki przenikają przez naskórek bez pozostawiania tłustego filmu na skórze.' },
+      { id: 'therm', top: '60%', left: '68%', title: 'Działanie Limfatyczne', desc: 'Aktywnie redukuje zastoje limfatyczne i obrzęki powstałe na skutek skręceń.' }
+    ],
+    details: {
+      lead: 'Redukuje mikro-stany zapalne w obrębie zdegenerowanej chrząstki stawowej.',
+      purity: 'Formuła transdermalna bez ciężkich olejów mineralnych. Szybko się wchłania.',
+      phases: ['5 minut (Blokada bólu)', '20 minut (Redukcja obrzęku)', 'do 5 godzin (Ulga)']
+    }
   },
   {
     id: 'tiger',
     badge: '🐅 Tygrys',
-    tag: 'Klasyczna receptura',
+    tag: 'Klasyczna Receptura Mnichów',
     title: 'Tradycyjny Balsam',
     highlight: 'Tygrysi',
-    gradient: 'from-orange-400 to-yellow-500',
-    bgGradient: 'from-orange-950 via-zinc-900 to-amber-950',
-    btnGradient: 'from-orange-600 to-amber-600',
+    accentColor: '#f59e0b', 
+    gradient: 'from-orange-400 to-amber-500',
+    bgGradient: 'from-orange-950/40 via-zinc-950 to-amber-950/30',
+    btnGradient: 'from-orange-600 hover:from-orange-500 to-amber-600',
+    glow: 'rgba(245, 158, 11, 0.35)',
     desc: 'Legendarna maść rozgrzewająca. Niezawodna przy przeziębieniach, bólach głowy, bólach mięśni i ukąszeniach owadów.',
-    image: '/assets/images/tiger.jpg', 
+    image: '/assets/images/tiger.jpg',
+    hotspots: [
+      { id: 'cat', top: '22%', left: '35%', title: 'Wysokie Stężenie Mentolu', desc: 'Natychmiastowo chłodzi, obkurczając naczynia przy ostrych stanach migrenowych.' },
+      { id: 'herb', top: '45%', left: '70%', title: 'Olejek Goździkowy', desc: 'Naturalny antyseptyk o silnych właściwościach łagodzących podrażnienia i ukąszenia.' },
+      { id: 'base', top: '60%', left: '22%', title: 'Tradycyjna Formuła', desc: 'Receptura oparta na starożytnych zapiskach mistrzów medycyny Dalekiego Wschodu.' },
+      { id: 'therm', top: '75%', left: '65%', title: 'Efekt Krio-Termiczny', desc: 'Naprzemienne uczucie chłodu i ciepła resetuje sygnały stresowe w spiętych mięśniach.' }
+    ],
+    details: {
+      lead: 'Błyskawicznie udrażnia receptory węchowe i stymuluje zakończenia nerwowe na skórze.',
+      purity: '100% naturalnych wosków i czystej kamfory. Bez chemicznych stabilizatorów.',
+      phases: ['1 minuta (Szok chłodzący)', '10 minut (Głębokie rozgrzanie)', 'do 3 godzin (Odprężenie)']
+    }
   },
   {
     id: 'yellow',
     badge: '💛 Żółty',
-    tag: 'Pobudza krążenie',
+    tag: 'Stymulacja Krążenia',
     title: 'Żółta Maść',
     highlight: 'Ziołowa',
-    gradient: 'from-yellow-300 to-amber-400',
-    bgGradient: 'from-yellow-950 via-zinc-900 to-orange-950',
-    btnGradient: 'from-yellow-500 to-amber-600',
+    accentColor: '#eab308', 
+    gradient: 'from-yellow-400 to-amber-500',
+    bgGradient: 'from-yellow-950/40 via-zinc-950 to-orange-950/30',
+    btnGradient: 'from-yellow-500 hover:from-yellow-400 to-amber-600',
+    glow: 'rgba(234, 179, 8, 0.3)',
     desc: 'Doskonale pobudza krążenie i łagodzi zmęczenie. Idealna do rozluźniającego masażu oraz przy bólach reumatycznych.',
-    image: '/assets/images/yellow.jpg', 
+    image: '/assets/images/yellow.jpg',
+    hotspots: [
+      { id: 'cat', top: '30%', left: '25%', title: 'Aktywna Kurkumina', desc: 'Złoty standard w redukcji porannej sztywności stawów i przewlekłych stanów zapalnych.' },
+      { id: 'herb', top: '38%', left: '68%', title: 'Korzeń Imbiru Lekarskiego', desc: 'Silnie stymuluje przepływ krwi, rozgrzewając zmarznięte i zesztywniałe kończyny.' },
+      { id: 'base', top: '72%', left: '30%', title: 'Poślizg Masażowy', desc: 'Idealnie zbalansowana gęstość ułatwia głęboki masaż fizjoterapeutyczny i relaksacyjny.' },
+      { id: 'therm', top: '62%', left: '75%', title: 'Łagodne Ciepło', desc: 'Długofalowe, stopniowo uwalniane ciepło, idealne dla osób wrażliwych na ostre pieczenie.' }
+    ],
+    details: {
+      lead: 'Zwiększa elastyczność powięzi i ułatwia manualną pracę fizjoterapeuty.',
+      purity: 'Złocista maść nasycona naturalną kurkumą. Może lekko barwić naskórek terapeutycznie.',
+      phases: ['5 minut (Przyjemne ciepło)', '20 minut (Aktywacja krążения)', 'do 4 godzin (Lekkość kończyn)']
+    }
   },
   {
     id: 'green',
     badge: '🌿 Zielony',
-    tag: 'Chłodząco-kojąca',
+    tag: 'Krio-Terapia i Ukojenie',
     title: 'Zielona Maść',
     highlight: 'Ziołowa',
-    gradient: 'from-green-400 to-emerald-400',
-    bgGradient: 'from-green-950 via-zinc-900 to-emerald-950',
-    btnGradient: 'from-green-600 to-emerald-600',
+    accentColor: '#10b981', 
+    gradient: 'from-green-400 to-emerald-500',
+    bgGradient: 'from-green-950/40 via-zinc-950 to-emerald-950/30',
+    btnGradient: 'from-green-600 hover:from-green-500 to-emerald-600',
+    glow: 'rgba(16, 185, 129, 0.3)',
     desc: 'Działa odświeżająco. Doskonale radzi sobie z napięciem karku, bólami mięśni po treningu i ukąszeniami komarów.',
-    image: '/assets/images/green.jpeg', 
+    image: '/assets/images/green.jpeg',
+    hotspots: [
+      { id: 'cat', top: '25%', left: '35%', title: 'Barleria Lupulina', desc: 'Kluczowe zioło tajskie błyskawicznie neutralizujące swędzenie i opuchliznę po owadach.' },
+      { id: 'herb', top: '32%', left: '72%', title: 'Kamfora i Eukaliptus', desc: 'Udrażnia drogi oddechowe przy inhalacji i przyjemnie odświeża zmęczone ciało.' },
+      { id: 'base', top: '68%', left: '22%', title: 'Szybkie Wchłanianie', desc: 'Lekka, ziołowa konsystencja pozostawiająca matowe, jedwabiste wykończenie.' },
+      { id: 'therm', top: '70%', left: '65%', title: 'Głębokie Chłodzenie', desc: 'Działa jak płynny kompres z lodu na rozgrzane wysiłkiem fizycznym mięśnie i ścięgna.' }
+    ],
+    details: {
+      lead: 'Natychmiastowo obniжает lokalną temperaturę tkanek, hamując wyrzut histaminy.',
+      purity: 'Szmaragdowy kolor pochodzi wyłącznie z chlorofilu tajskich ziół. Zero sztucznych barwników.',
+      phases: ['Natychmiast (Efekt lodu)', '10 minut (Głębokie ukojenie)', 'do 3 godzin (Świeżość)']
+    }
   },
   {
     id: 'red',
     badge: '🔴 Czerwony',
-    tag: 'Mocno rozgrzewająca',
+    tag: 'Maksymalna Moc Rozgrzewania',
     title: 'Czerwona Maść',
     highlight: 'Ziołowa',
-    gradient: 'from-red-500 to-rose-500',
-    bgGradient: 'from-red-950 via-zinc-900 to-rose-950',
-    btnGradient: 'from-red-600 to-rose-700',
+    accentColor: '#f43f5e', 
+    gradient: 'from-red-500 to-rose-600',
+    bgGradient: 'from-red-950/50 via-zinc-950 to-rose-950/30',
+    btnGradient: 'from-red-600 hover:from-red-500 to-rose-700',
+    glow: 'rgba(244, 63, 94, 0.35)',
     desc: 'Penetruje głęboko w tkanki, najmocniej rozgrzewa. Pomaga przy przewlekłych bólach stawów, rwie kulszowej i nerwobólach.',
-    image: '/assets/images/red.jpg', 
+    image: '/assets/images/red.jpg',
+    hotspots: [
+      { id: 'cat', top: '20%', left: '30%', title: 'Kapsaicyna i Chilli', desc: 'Maksymalny stopień rozgrzania celujący w głębokie, przewlekłe bóle korzonkowe i nerwobóle.' },
+      { id: 'herb', top: '35%', left: '78%', title: 'Czerwony Galangal', desc: 'Tradycyjny korzeń o potężnej mocy rozpraszania zatorów w głębokich warstwach mięśni.' },
+      { id: 'base', top: '75%', left: '28%', title: 'Formuła Ultra', desc: 'Zaprojektowana z myślą o najgrubszych partiach skóry i trudno dostępnych stawach.' },
+      { id: 'therm', top: '65%', left: '72%', title: 'Intensywny Szok', desc: 'Długotrwały wyrzut ciepła utrzymujący się nawet do kilku godzin po dokładnym wtarciu.' }
+    ],
+    details: {
+      lead: 'Wywołuje potężną falę przekrwienia, stymulując procesy naprawcze w przewlekłych stanach.',
+      purity: 'Skoncentrowane ekstrakty ostrej papryki. Wymaga dokładnego umycia dłoni po użyciu.',
+      phases: ['2 minuty (Pieczenie terapeutyczne)', '20 minut (Potężne ciepło)', 'do 6 godzin (Głęboka ulga)']
+    }
   }
 ];
 
 export default function Page() {
-  const [quantity, setQuantity] = useState(1);
   const [activeVariant, setActiveVariant] = useState(BALM_VARIANTS[0]);
+  const [quantity, setQuantity] = useState(1);
+  const [selectedHotspot, setSelectedHotspot] = useState<any | null>(null);
+
+  // Сбрасываем выбранный хотспот при смене товара
+  const handleVariantChange = (v: any) => {
+    setActiveVariant(v);
+    setSelectedHotspot(null);
+  };
 
   return (
-    <main className="min-h-screen bg-white text-zinc-900">
-      <Hero quantity={quantity} setQuantity={setQuantity} variant={activeVariant} setVariant={setActiveVariant} />
-      <Benefits />
-      <HowToUse />
-      <CTA quantity={quantity} setQuantity={setQuantity} variant={activeVariant} />
+    <main className="min-h-screen bg-zinc-950 text-zinc-100 font-sans overflow-x-hidden selection:bg-white selection:text-zinc-950 pb-20">
+      
+      {/* 1. Верхняя бегущая строка */}
+      <div className="bg-zinc-900 border-b border-white/5 py-1.5 overflow-hidden whitespace-nowrap">
+        <div className="inline-block animate-[marquee_20s_linear_infinite] text-[10px] md:text-xs font-extrabold tracking-widest text-zinc-400 uppercase">
+          <span className="mx-3 text-white">⚡ DARMOWA DOSTAWA OD 2 SZTUK</span> • 
+          <span className="mx-3" style={{ color: activeVariant.accentColor }}>100+ TRADYCYJNYCH ZIÓŁ</span> • 
+          <span className="mx-3 text-white">🇹🇭 IMPORT Z BANGKOKU</span> • 
+          <span className="mx-3">BEZ WYPEŁNIACZY</span> •
+        </div>
+        <div className="inline-block animate-[marquee_20s_linear_infinite] text-[10px] md:text-xs font-extrabold tracking-widest text-zinc-400 uppercase aria-hidden">
+          <span className="mx-3 text-white">⚡ DARMOWA DOSTAWA OD 2 SZTUK</span> • 
+          <span className="mx-3" style={{ color: activeVariant.accentColor }}>100+ TRADYCYJNYCH ZIÓŁ</span> • 
+          <span className="mx-3 text-white">🇹🇭 IMPORT Z BANGKOKU</span> • 
+          <span className="mx-3">BEZ WYPEŁNIACZY</span> •
+        </div>
+      </div>
+
+      {/* 2. ГЛАВНЫЙ ЭКРАН (Всё самое важное выше линии скролла) */}
+      <section className={`relative transition-colors duration-700 bg-gradient-to-b ${activeVariant.bgGradient} pt-4 pb-8 px-3 md:px-6 border-b border-white/10`}>
+        
+        {/* Фоновое свечение */}
+        <div 
+          className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[280px] h-[280px] md:w-[500px] md:h-[500px] rounded-full blur-[100px] pointer-events-none transition-all duration-700 opacity-30"
+          style={{ background: activeVariant.glow }}
+        />
+
+        <div className="max-w-6xl mx-auto grid lg:grid-cols-12 gap-6 items-start relative z-20">
+          
+          {/* ЛЕВАЯ СТОРОНА: Заголовок + ИНТЕРАКТИВНАЯ БАНОЧКА */}
+          <div className="lg:col-span-6 w-full flex flex-col items-center lg:items-start text-center lg:text-left">
+            
+            <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/5 border border-white/10 backdrop-blur-md mb-2">
+              <span className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: activeVariant.accentColor }}></span>
+              <span className="text-[9px] md:text-[11px] font-bold tracking-wider uppercase text-zinc-300">
+                {activeVariant.tag}
+              </span>
+            </div>
+
+            <h1 className="text-3xl sm:text-4xl md:text-5xl font-black tracking-tight text-white leading-tight">
+              {activeVariant.title}{' '}
+              <span className={`block lg:inline bg-clip-text text-transparent bg-gradient-to-r ${activeVariant.gradient}`}>
+                {activeVariant.highlight}
+              </span>
+            </h1>
+            
+            <p className="mt-1.5 text-xs sm:text-sm text-zinc-300 max-w-md leading-relaxed line-clamp-2 sm:line-clamp-none">
+              {activeVariant.desc}
+            </p>
+
+            {/* ИНТЕРАКТИВНАЯ ЗОНА: Баночка с пульсирующими точками (Hotspots) */}
+            <div className="relative w-full max-w-[280px] sm:max-w-[320px] aspect-square mt-4 mb-2 bg-zinc-900/40 rounded-3xl p-3 border border-white/5 flex items-center justify-center group">
+              
+              <span className="absolute top-2 inset-x-0 text-center text-[9px] font-mono text-zinc-500 uppercase tracking-wider pointer-events-none">
+                [ Naciśnij punkty na słoiczku ]
+              </span>
+
+              <img 
+                src={activeVariant.image} 
+                alt={activeVariant.title} 
+                className="w-4/5 h-4/5 object-cover rounded-2xl shadow-2xl border border-white/10 relative z-10 select-none"
+              />
+
+              {/* Рендер Hotspots поверх картинки */}
+              {activeVariant.hotspots.map((pt) => {
+                const isActive = selectedHotspot?.title === pt.title;
+                return (
+                  <button
+                    key={pt.id}
+                    onClick={() => setSelectedHotspot(isActive ? null : pt)}
+                    className="absolute w-7 h-7 -translate-x-1/2 -translate-y-1/2 z-30 flex items-center justify-center focus:outline-none"
+                    style={{ top: pt.top, left: pt.left }}
+                    aria-label={`Sprawdź: ${pt.title}`}
+                  >
+                    <span className="absolute inset-0 rounded-full bg-white animate-ping opacity-30"></span>
+                    <span 
+                      className={`relative w-4 h-4 rounded-full border-2 transition-transform duration-200 shadow-lg ${
+                        isActive ? 'scale-125 bg-white border-black' : 'bg-zinc-950 border-white hover:scale-110'
+                      }`}
+                      style={{ backgroundColor: isActive ? '#fff' : activeVariant.accentColor }}
+                    />
+                  </button>
+                );
+              })}
+
+              {/* Если точка нажата — показываем инфо-плашку поверх (мобильно-устойчивый UI) */}
+              {selectedHotspot && (
+                <div className="absolute inset-x-2 bottom-2 z-40 p-3 rounded-xl bg-zinc-950/95 border border-white/20 backdrop-blur-md shadow-2xl text-left animate-[fadeIn_0.2s_ease-out]">
+                  <div className="flex justify-between items-start mb-0.5">
+                    <span className="text-[9px] font-mono uppercase tracking-wider" style={{ color: activeVariant.accentColor }}>
+                      Aktywny składnik
+                    </span>
+                    <button onClick={() => setSelectedHotspot(null)} className="text-zinc-500 hover:text-white text-xs font-bold">×</button>
+                  </div>
+                  <strong className="text-xs text-white block font-bold">{selectedHotspot.title}</strong>
+                  <p className="text-[10px] text-zinc-300 mt-1 leading-tight">{selectedHotspot.desc}</p>
+                </div>
+              )}
+
+            </div>
+
+            <div className="flex items-center gap-2 text-amber-400 text-xs font-bold">
+              <span>★★★★★</span>
+              <span className="text-white">4.88 / 5.0</span>
+              <span className="text-zinc-500 font-normal">(Formuła certyfikowana)</span>
+            </div>
+
+          </div>
+
+          {/* ПРАВАЯ СТОРОНА: ПАНЕЛЬ ПОКУПКИ (Видна сразу при открытии!) */}
+          <div className="lg:col-span-6 w-full bg-zinc-900/80 border border-white/10 p-4 sm:p-6 rounded-3xl backdrop-blur-xl shadow-2xl relative z-30 lg:mt-4">
+            
+            {/* Блок цены */}
+            <div className="flex justify-between items-center pb-3 border-b border-white/5">
+              <div>
+                <span className="text-[10px] text-zinc-500 uppercase block font-medium">Cena detaliczna (50g)</span>
+                <div className="flex items-baseline gap-2 mt-0.5">
+                  <span className="text-3xl font-extrabold text-white tracking-tight">33,91 zł</span>
+                  <span className="text-sm text-zinc-500 line-through">55,00 zł</span>
+                </div>
+              </div>
+              <div className="text-right">
+                <span className="inline-block px-2 py-0.5 bg-red-500/10 border border-red-500/20 text-red-400 text-[10px] font-bold rounded uppercase">
+                  Oszczędzasz 38%
+                </span>
+                <span className="block text-[9px] text-zinc-500 mt-1">Wysyłka w 24h</span>
+              </div>
+            </div>
+
+            {/* МАТРИЦА ВЫБОРА: 6 аккуратных кнопок */}
+            <div className="mt-3.5">
+              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">
+                1. Wybierz wariant terapeutyczny:
+              </span>
+              
+              <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
+                {BALM_VARIANTS.map((item) => {
+                  const isActive = item.id === activeVariant.id;
+                  return (
+                    <button
+                      key={item.id}
+                      onClick={() => handleVariantChange(item)}
+                      className={`p-2 rounded-xl border text-left transition-all relative overflow-hidden flex flex-col justify-between ${
+                        isActive 
+                          ? 'bg-zinc-950 border-white shadow-md scale-[1.02] z-10' 
+                          : 'bg-zinc-950/40 border-white/5 text-zinc-400 hover:border-white/20 hover:text-white'
+                      }`}
+                    >
+                      <span 
+                        className={`absolute top-0 inset-x-0 h-0.5 transition-all ${isActive ? 'opacity-100' : 'opacity-0'}`}
+                        style={{ background: item.accentColor }}
+                      />
+                      <span className="text-[11px] sm:text-xs font-bold block truncate text-white leading-tight">
+                        {item.badge}
+                      </span>
+                      <span className="text-[9px] text-zinc-500 block mt-0.5 truncate font-medium">
+                        {item.highlight.replace('z Jadem ', '').replace('z Ekstraktem z ', '').replace('Ziołowa', 'Zioła')}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+
+            {/* ВЫБОР КОЛИЧЕСТВА И КНОПКА ЗАКАЗА */}
+            <div className="mt-4 pt-3.5 border-t border-white/5">
+              <span className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider block mb-2">
+                2. Ilość i natychmiastowe zamówienie:
+              </span>
+
+              <div className="flex gap-2 items-center">
+                
+                {/* Селектор */}
+                <div className="flex items-center justify-between bg-zinc-950 rounded-xl p-1 border border-white/10 h-12 w-24 shrink-0">
+                  <button 
+                    onClick={() => setQuantity(Math.max(1, quantity - 1))} 
+                    className="w-7 h-full text-zinc-400 hover:text-white font-bold text-sm active:scale-95"
+                  >−</button>
+                  <span className="text-sm font-bold text-white">{quantity}</span>
+                  <button 
+                    onClick={() => setQuantity(quantity + 1)} 
+                    className="w-7 h-full text-zinc-400 hover:text-white font-bold text-sm active:scale-95"
+                  >+</button>
+                </div>
+
+                {/* Кнопка отправки в Checkout */}
+                <form action="/api/checkout_sessions" method="POST" className="flex-1 h-12">
+                  <input type="hidden" name="quantity" value={quantity} />
+                  <input type="hidden" name="variantId" value={activeVariant.id} />
+                  <button 
+                    type="submit" 
+                    className={`w-full h-full px-4 rounded-xl bg-gradient-to-r ${activeVariant.btnGradient} text-white font-extrabold text-xs tracking-wider uppercase shadow-lg hover:opacity-95 active:scale-[0.98] transition-all flex items-center justify-center gap-1.5`}
+                  >
+                    <span className="truncate">Kup teraz z bezpieczną płatnością</span>
+                    <span className="bg-black/20 px-1.5 py-0.5 rounded text-[10px] font-mono shrink-0">
+                      {(33.91 * quantity).toFixed(2)} zł
+                    </span>
+                  </button>
+                </form>
+
+              </div>
+
+              {/* Микро-траст */}
+              <div className="mt-2.5 flex items-center justify-between text-[10px] text-zinc-500 font-medium px-1">
+                <span>🔒 Szyfrowanie SSL</span>
+                <span>📦 Nadanie 24h</span>
+                <span>🇹🇭 100% Oryginał</span>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </section>
+
+      {/* 3. ИНТЕРАКТИВНАЯ СПЕЦИФИКАЦИЯ (Анализ состава и фазы впитывания) */}
+      <SpecificationSection variant={activeVariant} />
+
+      {/* 4. ИНТЕРАКТИВНЫЙ РИТУАЛ (Слоистый уход) */}
+      <RitualSection variant={activeVariant} />
+
+      {/* 5. TIKTOK & ГВАРАНТИЯ */}
+      <FooterTrustSection />
+
     </main>
   );
 }
 
-// === ОБНОВЛЕННЫЙ КОМПОНЕНТ HERO (Ультра-компактный для десктопа) ===
-function Hero({ quantity, setQuantity, variant, setVariant }: any) {
-  const [isImageOpen, setIsImageOpen] = useState(false);
+// === СЕКЦИЯ 3: ИНТЕРАКТИВНАЯ СПЕЦИФИКАЦИЯ ===
+function SpecificationSection({ variant }: { variant: any }) {
+  const [tab, setTab] = useState<'comp' | 'phases'>('comp');
 
   return (
-    <section className={`relative overflow-hidden bg-gradient-to-br ${variant.bgGradient} transition-colors duration-700 pt-8 pb-10 lg:pt-10 lg:pb-12`}>
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSI+PHBhdGggZD0iTTM2IDE0YzMuMzEgMCA2IDIuNjkgNiA2cy0yLjY5IDYtNiA2LTYtMi42OS02LTYgMi42OS02IDYtNnpNNiAzNGMzLjMxIDAgNiAyLjY5IDYgNnMtMi42OSA2LTYgNi02LTIuNjktNi02IDIuNjktNiA2LTZ6Ii8+PC9nPjwvZz48L3N2Zz4=')] opacity-30"></div>
-
-      {/* Модальное окно при клике на фото */}
-      {isImageOpen && (
-        <div className="fixed inset-0 z-50 bg-black/95 flex items-center justify-center p-4" onClick={() => setIsImageOpen(false)}>
-          <button className="absolute top-4 right-4 text-white text-4xl hover:text-red-400 transition z-10" onClick={() => setIsImageOpen(false)}>×</button>
-          <div className="relative max-w-2xl w-full">
-            <div className={`absolute inset-0 bg-gradient-to-br ${variant.gradient} blur-3xl rounded-full opacity-20 transition-colors duration-500`}></div>
-            <div className="relative bg-gradient-to-br from-zinc-800 to-zinc-900 p-8 rounded-3xl shadow-2xl border border-white/10">
-              <div className={`absolute inset-0 bg-gradient-to-br ${variant.gradient} opacity-10 rounded-3xl transition-colors duration-500`}></div>
-              <img src={variant.image} alt={variant.title} className="relative w-full drop-shadow-2xl rounded-2xl" />
-            </div>
-          </div>
-        </div>
-      )}
-
-      <div className="mx-auto max-w-6xl px-6 grid md:grid-cols-2 gap-6 lg:gap-10 items-center relative z-10">
+    <section className="py-12 bg-zinc-900/60 border-b border-white/5 relative">
+      <div className="max-w-4xl mx-auto px-4">
         
-        {/* ЛЕВАЯ КОЛОНКА (Текст + Кнопки) */}
-        <div className="flex flex-col items-start w-full">
-          
-          {/* Блок TikTok */}
-          <div className="w-full max-w-sm lg:max-w-md mb-4 p-3 rounded-2xl bg-white/5 backdrop-blur-sm border border-white/10 shadow-xl">
-            <a href="https://www.tiktok.com/@balsamdladuszy" target="_blank" rel="noopener noreferrer" className="flex items-center gap-4 hover:opacity-90 transition group">
-              <img src="/assets/images/balsamdladuszy.jpeg" alt="TikTok" className="w-12 h-12 rounded-full border-2 border-white/20 shadow-lg group-hover:scale-105 transition-transform object-cover flex-shrink-0" />
-              <div className="text-left flex-1">
-                <p className="text-white text-sm md:text-base font-bold mb-0.5">💝 Wspieraj TikTok!</p>
-                <p className="text-white/80 text-xs leading-snug">
-                  Kupując, wspierasz <span className="font-bold" style={{ color: 'var(--tw-gradient-from)' }}>@balsamdladuszy</span>
-                </p>
-              </div>
-            </a>
+        <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-6 gap-3">
+          <div>
+            <span className="text-[10px] font-mono text-zinc-500 uppercase block">// Weryfikacja Naukowa</span>
+            <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Karta Charakterystyki Formuły</h2>
           </div>
 
-          <span className="inline-block mb-2 text-[10px] md:text-xs font-semibold tracking-wider uppercase bg-white/10 text-white/80 px-3 py-1 rounded-full border border-white/20">
-            {variant.tag}
-          </span>
-
-          {/* Заголовок */}
-          <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.1] text-white transition-all duration-300">
-            {variant.title}
-            <span className={`block mt-1 text-transparent bg-clip-text bg-gradient-to-r ${variant.gradient}`}>
-              {variant.highlight}
-            </span>
-          </h1>
-
-          {/* КРУПНАЯ КАРТИНКА ТОЛЬКО ДЛЯ МОБИЛЬНЫХ */}
-          <div className="block md:hidden w-full max-w-[240px] mx-auto mt-5 mb-2 relative">
-            <div className={`absolute inset-0 bg-gradient-to-br ${variant.gradient} blur-[50px] opacity-40 rounded-full scale-105 transition-colors duration-500`}></div>
-            <img 
-              src={variant.image} 
-              alt={variant.title} 
-              className="relative w-full rounded-[2rem] shadow-2xl border border-white/10 object-cover aspect-square cursor-pointer" 
-              onClick={() => setIsImageOpen(true)} 
-            />
-          </div>
-
-          <div className="mt-4 flex items-baseline gap-3">
-            <div className="text-4xl font-bold text-white">33,91 zł</div>
-            <div className="text-lg text-zinc-400 line-through">55 zł</div>
-            <div className={`px-2.5 py-0.5 bg-gradient-to-r ${variant.btnGradient} text-white text-xs font-bold rounded-full transition-colors duration-500`}>-38%</div>
-          </div>
-
-          <p className="mt-3 text-sm md:text-base text-zinc-300 max-w-lg leading-relaxed h-[60px] md:h-auto overflow-hidden">
-            {variant.desc}
-          </p>
-
-          {/* ВЫБОР БАЛЬЗАМА */}
-          <div className="mt-4 w-full border-t border-white/10 pt-4">
-            <p className="text-xs text-zinc-400 font-semibold mb-2 uppercase tracking-wider">Wybierz rodzaj:</p>
-            <div className="flex flex-wrap gap-2">
-              {BALM_VARIANTS.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => setVariant(item)}
-                  className={`px-3 py-1.5 md:py-2 rounded-xl border font-bold text-xs md:text-sm transition-all duration-300 ${
-                    variant.id === item.id 
-                      ? 'bg-white text-zinc-900 border-white shadow-[0_0_15px_rgba(255,255,255,0.3)] scale-105' 
-                      : 'bg-zinc-900/50 text-zinc-400 border-white/10 hover:bg-white/10 hover:text-white'
-                  }`}
-                >
-                  {item.badge}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Блок покупки (в ряд) */}
-          <div className="mt-5 w-full border-t border-white/10 pt-5">
-            <div className="flex flex-row gap-3 w-full sm:w-auto items-center">
-              
-              <div className="flex items-center gap-2 bg-white/10 rounded-[1rem] p-1 border border-white/10 shadow-sm shrink-0">
-                <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-10 h-10 md:w-11 md:h-11 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-lg transition flex items-center justify-center">−</button>
-                <span className="w-6 md:w-8 text-center text-white font-bold text-lg">{quantity}</span>
-                <button onClick={() => setQuantity(quantity + 1)} className="w-10 h-10 md:w-11 md:h-11 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-white font-bold text-lg transition flex items-center justify-center">+</button>
-              </div>
-
-              <form action="/api/checkout_sessions" method="POST" className="flex-1 sm:w-auto h-full">
-                <input type="hidden" name="quantity" value={quantity} />
-                <input type="hidden" name="variantId" value={variant.id} />
-                <button type="submit" className={`w-full h-full min-h-[44px] md:min-h-[52px] px-4 md:px-6 py-2 rounded-[1rem] bg-gradient-to-r ${variant.btnGradient} text-white font-bold text-sm md:text-base shadow-xl hover:scale-105 active:scale-95 transition-all flex items-center justify-center gap-1.5`}>
-                  <span className="whitespace-nowrap">Kup teraz</span>
-                  <span className="bg-white/20 px-1.5 py-0.5 rounded-md text-xs ml-1 whitespace-nowrap">50g × {quantity}</span>
-                </button>
-              </form>
-
-            </div>
-          </div>
-
-          <div className="mt-4 flex items-center justify-center sm:justify-start gap-4 text-xs text-zinc-400">
-            <div className="flex items-center gap-1"><span className="text-yellow-400">★★★★★</span><span className="ml-1 text-zinc-300 font-medium">4.8/5</span></div>
-            <div>50g</div>
-            <div>🇹🇭 Tajlandia</div>
+          <div className="flex bg-zinc-950 p-1 rounded-xl border border-white/5">
+            <button 
+              onClick={() => setTab('comp')} 
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${tab === 'comp' ? 'bg-zinc-800 text-white' : 'text-zinc-500'}`}
+            >
+              🔬 Skład i Czystość
+            </button>
+            <button 
+              onClick={() => setTab('phases')} 
+              className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all ${tab === 'phases' ? 'bg-zinc-800 text-white' : 'text-zinc-500'}`}
+            >
+              ⏱️ Czas penetracji
+            </button>
           </div>
         </div>
 
-        {/* ПРАВАЯ КОЛОНКА: Картинка для Десктопа */}
-        <div className="relative hidden md:block w-full max-w-sm mx-auto lg:ml-auto lg:mr-0">
-          <div className={`absolute inset-0 bg-gradient-to-br ${variant.gradient} blur-[80px] opacity-20 rounded-full transition-colors duration-700`}></div>
-          <div className="relative bg-gradient-to-br from-zinc-800 to-zinc-900 p-6 lg:p-8 rounded-[2.5rem] shadow-2xl border border-white/10">
-            <div className={`absolute inset-0 bg-gradient-to-br ${variant.gradient} opacity-5 rounded-[2.5rem] transition-colors duration-700`}></div>
-            <img src={variant.image} alt={variant.title} className="relative w-full drop-shadow-2xl rounded-2xl cursor-pointer hover:scale-105 transition-transform duration-500" onClick={() => setIsImageOpen(true)} />
-          </div>
+        <div className="bg-zinc-950 p-5 rounded-2xl border border-white/5 min-h-[140px] flex flex-col justify-center">
+          {tab === 'comp' ? (
+            <div className="grid sm:grid-cols-2 gap-4 animate-[fadeIn_0.2s_ease-in-out]">
+              <div>
+                <span className="text-[10px] text-zinc-500 block uppercase">Substancja Aktywna</span>
+                <strong className="text-sm text-white block font-bold mt-0.5" style={{ color: variant.accentColor }}>
+                  {variant.hotspots[0].title}
+                </strong>
+                <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{variant.details.lead}</p>
+              </div>
+              <div className="border-t sm:border-t-0 sm:border-l border-white/5 pt-3 sm:pt-0 sm:pl-4">
+                <span className="text-[10px] text-zinc-500 block uppercase">Czystość Bazy</span>
+                <strong className="text-sm text-white block font-bold mt-0.5">100% Import z Tajlandii</strong>
+                <p className="text-xs text-zinc-400 mt-1 leading-relaxed">{variant.details.purity}</p>
+              </div>
+            </div>
+          ) : (
+            <div className="animate-[fadeIn_0.2s_ease-in-out]">
+              <span className="text-xs text-zinc-400 block mb-3">Szybkość wchłaniania transdermalnego:</span>
+              <div className="space-y-3">
+                {variant.details.phases.map((ph: string, idx: number) => (
+                  <div key={idx}>
+                    <div className="flex justify-between text-xs mb-1 font-mono">
+                      <span className="text-white">Faza {idx + 1}: {ph.split(' (')[1].replace(')', '')}</span>
+                      <span className="text-zinc-500">{ph.split(' (')[0]}</span>
+                    </div>
+                    <div className="h-1.5 bg-zinc-900 rounded-full overflow-hidden">
+                      <div 
+                        className="h-full rounded-full transition-all duration-500" 
+                        style={{ 
+                          width: idx === 0 ? '95%' : idx === 1 ? '85%' : '70%',
+                          backgroundColor: idx === 1 ? variant.accentColor : idx === 0 ? '#3b82f6' : '#f59e0b'
+                        }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
         </div>
 
       </div>
@@ -228,162 +475,85 @@ function Hero({ quantity, setQuantity, variant, setVariant }: any) {
   );
 }
 
+// === СЕКЦИЯ 4: ИНТЕРАКТИВНЫЙ РИТУАЛ (Слоистый уход) ===
+function RitualSection({ variant }: { variant: any }) {
+  const [step, setStep] = useState(1);
+  
 
-function Benefits() {
-  const items = [
-    {
-      icon: "⚡",
-      t: "Szybka ulga w bólu",
-      d: "Jad skorpiona przyspiesza wchłanianie składników aktywnych, natychmiastowo łagodząc ból.",
-    },
-    {
-      icon: "🌿",
-      t: "100+ ziół leczniczych",
-      d: "Tradycyjna tajska formuła z naturalnych ekstraktów roślinnych i oleju kokosowego.",
-    },
-    {
-      icon: "💪",
-      t: "Przeciwzapalne działanie",
-      d: "Skuteczny przy artretyzmie, artrozie, reumatyzmie i osteochondrozie.",
-    },
-    {
-      icon: "🔥",
-      t: "Efekt rozgrzewający",
-      d: "Poprawia krążenie krwi, pomaga przy żylakach i ostrogach piętowych.",
-    },
-    {
-      icon: "🦴",
-      t: "Wzmacnia kości",
-      d: "Przyspiesza gojenie złamań i wzmacnia kości w osteoporozie.",
-    },
-    {
-      icon: "✨",
-      t: "Uniwersalne zastosowanie",
-      d: "Siniaki, skręcenia, zwichnięcia, ukąszenia owadów - jeden balsam na wszystko.",
-    },
+  const stepsData = [
+    { id: 1, title: '01. Aktywacja', desc: 'Rozgrzej porcję w dłoniach', detail: 'Pobierz ilość wielkości ziarna grochu. Potarcie opuszkami palców uwalnia zablokowane w wosku estry ziół i dostosowuje temperaturę.' },
+    { id: 2, title: '02. Masaż', desc: 'Wcieraj kolistymi ruchami', detail: 'Aplikuj bezpośrednio na ognisko bólu. Głęboki masaż przez 60 sekund pozwala cząsteczkom pokonać barierę naskórkową.' },
+    { id: 3, title: '03. Izolacja', desc: 'Opcjonalny kompres suchy', detail: 'Owiń posmarowane miejsce suchą tkaniną na 20 minut. Blokada ucieczki ciepła potęguje działanie przeciwzapalne o dodatkowe 40%.' }
   ];
 
   return (
-    <section id="benefits" className="py-24 bg-gradient-to-b from-white to-zinc-50">
-      <div className="mx-auto max-w-6xl px-6">
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-zinc-900">
-            Dlaczego warto wybrać ten balsam?
-          </h2>
-          <p className="mt-4 text-lg text-zinc-600 max-w-2xl mx-auto">
-            Sprawdzona tajska receptura, która pomogła tysiącom osób pozbyć się bólu
-          </p>
+    <section className="py-12 bg-zinc-950">
+      <div className="max-w-4xl mx-auto px-4">
+        
+        <div className="text-center max-w-xl mx-auto mb-6">
+          <h2 className="text-xl sm:text-2xl font-bold text-white tracking-tight">Rytuał Transdermalny</h2>
+          <p className="text-xs text-zinc-400 mt-1">Klikaj etapy, aby poznać poprawną technikę aplikacji</p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {items.map((x, i) => (
-            <div
-              key={i}
-              className="group p-8 rounded-3xl bg-white hover:bg-gradient-to-br hover:from-red-50 hover:to-orange-50 transition-all shadow-sm hover:shadow-2xl border border-zinc-100"
+        <div className="grid grid-cols-3 gap-2 sm:gap-4 mb-4">
+          {stepsData.map((s) => (
+            <button
+              key={s.id}
+              onClick={() => setStep(s.id)}
+              className={`p-2.5 sm:p-4 rounded-xl border text-left transition-all relative overflow-hidden ${
+                step === s.id ? 'bg-zinc-900 border-white/20' : 'bg-zinc-950 border-white/5 opacity-60 hover:opacity-100'
+              }`}
             >
-              <div className="text-4xl mb-4 group-hover:scale-110 transition-transform">{x.icon}</div>
-              <h3 className="font-bold text-xl text-zinc-900 mb-2">{x.t}</h3>
-              <p className="text-sm text-zinc-600 leading-relaxed">{x.d}</p>
-            </div>
+              <div className="absolute top-0 inset-x-0 h-0.5" style={{ background: step === s.id ? variant.accentColor : 'transparent' }}></div>
+              <strong className="text-xs sm:text-sm text-white block font-bold">{s.title}</strong>
+              <span className="text-[9px] sm:text-xs text-zinc-500 block mt-0.5 truncate">{s.desc}</span>
+            </button>
           ))}
         </div>
-      </div>
-    </section>
-  );
-}
 
-function HowToUse() {
-  return (
-    <section className="py-24 bg-white">
-      <div className="mx-auto max-w-4xl px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
-          Jak stosować?
-        </h2>
-
-        <div className="space-y-6">
-          <div className="flex gap-6 items-start p-6 rounded-2xl bg-zinc-50 hover:bg-red-50 transition">
-            <div className="flex-shrink-0 w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-xl">
-              1
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg mb-2">Nałóż niewielką ilość</h3>
-              <p className="text-zinc-600">Weź odrobinę balsamu na dłoń</p>
-            </div>
-          </div>
-
-          <div className="flex gap-6 items-start p-6 rounded-2xl bg-zinc-50 hover:bg-red-50 transition">
-            <div className="flex-shrink-0 w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-xl">
-              2
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg mb-2">Wcieraj delikatnie</h3>
-              <p className="text-zinc-600">Masuj bolesny obszar aż do całkowitego wchłonięcia</p>
-            </div>
-          </div>
-
-          <div className="flex gap-6 items-start p-6 rounded-2xl bg-zinc-50 hover:bg-red-50 transition">
-            <div className="flex-shrink-0 w-12 h-12 rounded-full bg-red-600 text-white flex items-center justify-center font-bold text-xl">
-              3
-            </div>
-            <div>
-              <h3 className="font-semibold text-lg mb-2">Stosuj regularnie</h3>
-              <p className="text-zinc-600">2-3 razy dziennie dla najlepszych rezultatów</p>
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-12 p-6 rounded-2xl bg-yellow-50 border-2 border-yellow-200">
-          <p className="text-sm text-zinc-700">
-            <strong className="text-red-600">⚠️ Ważne:</strong> Nie stosować u dzieci poniżej 8 roku życia.
-            Unikać kontaktu z oczami i błonami śluzowymi. Nie nakładać na uszkodzoną skórę i rany.
-            Tylko do użytku zewnętrznego.
+        <div className="bg-zinc-900/40 p-4 sm:p-6 rounded-2xl border border-white/5 animate-[fadeIn_0.2s_ease-in-out]">
+          <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+            <strong className="text-white block mb-1">{stepsData[step - 1].desc}</strong>
+            {stepsData[step - 1].detail}
           </p>
         </div>
+
       </div>
     </section>
   );
 }
 
-// === ОБНОВЛЕННЫЙ КОМПОНЕНТ CTA (для смены динамической ссылки на оплату) ===
-
-function CTA({ quantity, setQuantity, variant }: any) {
+// === СЕКЦИЯ 5: ФУТЕР & TIKTOK ===
+function FooterTrustSection() {
   return (
-    <section className="relative py-32 overflow-hidden">
-      <div className={`absolute inset-0 bg-gradient-to-br ${variant.bgGradient} transition-colors duration-700`}></div>
-      <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNjAiIGhlaWdodD0iNjAiIHZpZXdCb3g9IjAgMCA2MCA2MCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZyBmaWxsPSJub25lIiBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4xIj48cGF0aCBkPSJNMzYgMTRjMy4zMSAwIDYgMi42OSA2IDZzLTIuNjkgNi02IDYtNi0yLjY5LTYtNiAyLjY5LTYgNi02ek02IDM0YzMuMzEgMCA2IDIuNjkgNiA2cy0yLjY5IDYtNiA2LTYtMi42OS02LTYgMi42OS02IDYtNnoiLz48L2c+PC9nPjwvc3ZnPg==')] opacity-20"></div>
+    <section className="py-12 bg-zinc-900/30 border-t border-white/5 text-center">
+      <div className="max-w-xl mx-auto px-4">
+        
+        {/* Компактный блок TikTok */}
+        <div className="inline-flex items-center gap-3 bg-zinc-950 p-3 rounded-2xl border border-white/5 mb-8 text-left w-full">
+          <img src="/assets/images/balsamdladuszy.jpeg" alt="TikTok" className="w-10 h-10 rounded-full object-cover border border-red-500 shrink-0" />
+          <div className="flex-1 truncate">
+            <span className="text-[9px] font-mono text-red-500 uppercase block">Patronat medialny</span>
+            <strong className="text-xs text-white block font-bold truncate">TikTok @balsamdladuszy</strong>
+            <p className="text-[10px] text-zinc-400 truncate mt-0.5">Wspierasz rozwój wiedzy o tajskich metodach</p>
+          </div>
+          <a href="https://www.tiktok.com/@balsamdladuszy" target="_blank" rel="noopener noreferrer" className="px-3 py-1.5 bg-white/5 hover:bg-white/10 text-white rounded-lg text-xs font-bold transition shrink-0">
+            TikTok
+          </a>
+        </div>
 
-      <div className="mx-auto max-w-4xl px-6 text-center relative z-10">
-        <h2 className="text-4xl md:text-6xl font-bold text-white leading-tight">Pożegnaj się z bólem już dziś!</h2>
-        <p className="mt-6 text-xl text-white/90 max-w-2xl mx-auto leading-relaxed">
-          Dołącz do tysięcy zadowolonych klientów, którzy odkryli moc tajskiego balsamu. Naturalna ulga w bólu bez chemii.
+        <h2 className="text-lg font-bold text-white mb-2">Gwarancja Certyfikowanej Jakości</h2>
+        <p className="text-xs text-zinc-400 max-w-md mx-auto leading-relaxed mb-6">
+          Zrezygnuj z obciążających żołądek tabletek na rzecz zewnętrznych, wysoce skoncentrowanych ekstraktów roślinnych.
         </p>
 
-        <div className="mt-12 flex flex-col items-center gap-6">
-          <div className="flex items-center gap-3 bg-white/10 rounded-xl p-2 border border-white/20">
-            <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-12 h-12 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition">−</button>
-            <span className="w-16 text-center text-white font-semibold text-xl">{quantity}</span>
-            <button onClick={() => setQuantity(quantity + 1)} className="w-12 h-12 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold transition">+</button>
-          </div>
-
-          <form action="/api/checkout_sessions" method="POST" className="w-full max-w-md px-4">
-            <input type="hidden" name="quantity" value={quantity} />
-            <input type="hidden" name="variantId" value={variant.id} />
-            <button type="submit" className={`w-full px-8 py-6 rounded-2xl bg-gradient-to-r ${variant.btnGradient} text-white font-bold text-base sm:text-lg shadow-2xl hover:scale-105 active:scale-95 transition-all`}>
-              Zamów teraz - 50g × {quantity}
-            </button>
-          </form>
+        <div className="flex justify-center gap-4 text-[11px] text-zinc-500">
+          <span>✓ Szklany słoiczek</span>
+          <span>✓ Długa ważność</span>
+          <span>✓ Nadanie w 24h</span>
         </div>
 
-        <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-8 text-white/80 text-sm">
-          <div className="flex items-center gap-2">Bezpieczna płatność</div>
-          <div className="flex items-center gap-2">Oryginalny produkt z Tajlandii</div>
-          <div className="flex items-center gap-2">Szybka dostawa</div>
-        </div>
       </div>
     </section>
   );
 }
-
-
-
-

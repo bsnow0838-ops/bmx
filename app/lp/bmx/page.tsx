@@ -86,7 +86,6 @@ export default function TailwhipBMXPage() {
         .font-unbounded { font-family: 'Unbounded', sans-serif; }
       `}} />
 
-      {/* overflow-hidden предотвращает горизонтальный скролл на мобильных */}
       <main className="min-h-screen bg-[#F6F6F6] text-black font-unbounded pb-24 lg:pb-0 selection:bg-[#FFF200] selection:text-black overflow-x-hidden w-full">
         
         {/* Pasek ogłoszeń */}
@@ -157,11 +156,12 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
         {/* LEWA STRONA (Desktop) */}
         <div className="hidden lg:block lg:col-span-6 relative">
           <div className="sticky top-10">
-            <div className="bg-white border border-[#DFDFDF] cursor-pointer group" onClick={() => setIsImageOpen(true)}>
+            <div className="bg-white border border-[#DFDFDF] cursor-pointer group flex items-center justify-center p-4" onClick={() => setIsImageOpen(true)}>
+              {/* Изменено на object-contain и добавлена центровка */}
               <img 
                 src={variant.image} 
                 alt={variant.title} 
-                className="w-full object-cover aspect-[4/5] group-hover:opacity-95 transition-opacity duration-300" 
+                className="w-full h-auto max-h-[600px] object-contain group-hover:opacity-95 transition-opacity duration-300" 
               />
               <div className="absolute bottom-4 right-4 bg-white border border-black p-2 text-xs font-bold shadow-sm">
                 🔍 Powiększ
@@ -189,15 +189,14 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
             </div>
           </div>
 
-          {/* Obrazek dla wersji mobilnej */}
-          <div className="block lg:hidden mb-4 cursor-pointer border border-[#DFDFDF] bg-[#F6F6F6] p-1 w-full" onClick={() => setIsImageOpen(true)}>
-             <img src={variant.image} alt={variant.title} className="w-full h-48 object-cover" />
+          {/* Obrazek dla wersji mobilnej - Изменено на object-contain */}
+          <div className="block lg:hidden mb-4 cursor-pointer border border-[#DFDFDF] bg-white p-2 w-full flex items-center justify-center" onClick={() => setIsImageOpen(true)}>
+             <img src={variant.image} alt={variant.title} className="w-full h-64 sm:h-80 object-contain" />
           </div>
 
           {/* WYBÓR WARIANTU (4 KOLORY) */}
           <div className="mb-4 lg:mt-6 w-full">
             <span className="hidden lg:block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">1. Wybierz kolor:</span>
-            {/* grid-cols-2 на мобильных, grid-cols-4 на десктопе, чтобы не сжимать кнопки */}
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full">
               {SCOOTER_VARIANTS.map((item) => {
                 const isActive = variant.id === item.id;
@@ -205,9 +204,9 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
                   <button
                     key={item.id}
                     onClick={() => setVariant(item)}
-                    className={`p-2 lg:p-3 text-center transition-all duration-200 border-2 flex items-center justify-center bg-white ${
+                    className={`p-2 lg:p-3 text-center transition-all duration-200 border-2 flex flex-col items-center justify-center bg-white ${
                       isActive 
-                        ? `${item.activeBorder} shadow-sm` 
+                        ? `${item.activeBorder} shadow-sm bg-gray-50` 
                         : 'border-[#DFDFDF] hover:border-gray-400'
                     }`}
                   >
@@ -225,7 +224,7 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
             <span className="hidden lg:block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">2. Ilość i zakup:</span>
             
             <div className="flex gap-2 items-stretch w-full">
-              {/* Селектор количества - уменьшен для мобильных */}
+              {/* Селектор количества */}
               <div className="flex items-center bg-white border-2 border-black h-12 lg:h-14 w-[80px] sm:w-[120px] shrink-0">
                 <button 
                   onClick={() => setQuantity(Math.max(1, quantity - 1))} 
@@ -238,7 +237,7 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
                 >+</button>
               </div>
 
-              {/* Кнопка покупки - адаптивный текст */}
+              {/* Кнопка покупки */}
               <form action="/api/checkout_sessions" method="POST" className="flex-1 min-w-0">
                 <input type="hidden" name="quantity" value={quantity} />
                 <input type="hidden" name="variantId" value={variant.id} />
@@ -513,7 +512,8 @@ function StickyCTA({ quantity, setQuantity, variant, isVisible }: any) {
       <div className="mx-auto max-w-7xl flex items-center justify-between gap-2 sm:gap-4">
         {/* Левая часть: Картинка и цена */}
         <div className="flex items-center gap-2 shrink-0 max-w-[45%]">
-          <img src={variant.image} alt="" className="w-10 h-10 object-cover border border-[#DFDFDF] hidden xs:block" />
+          {/* Изменено на object-contain */}
+          <img src={variant.image} alt="" className="w-10 h-10 object-contain border border-[#DFDFDF] hidden xs:block bg-white" />
           <div className="min-w-0">
             <span className="text-[10px] sm:text-xs font-bold text-black block uppercase truncate">{variant.badge}</span>
             <span className="text-[10px] text-gray-500 block font-bold">{(variant.price * quantity).toFixed(2)} zł</span>

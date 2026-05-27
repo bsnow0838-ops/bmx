@@ -135,25 +135,28 @@ export default function TailwhipBMXPage() {
 // ==========================================
 // 1. HERO SECTION
 // ==========================================
+// ==========================================
+// 1. HERO SECTION (Исправлена для мобильных)
+// ==========================================
 function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
   const [isImageOpen, setIsImageOpen] = useState(false);
 
   return (
-    <section className="relative pt-4 pb-10 lg:pt-12 lg:pb-20 border-b border-[#DFDFDF] bg-white lg:bg-transparent">
+    <section className="relative pt-4 pb-10 lg:pt-12 lg:pb-20 border-b border-[#DFDFDF] bg-white lg:bg-transparent overflow-hidden">
       
       {/* Lightbox */}
       {isImageOpen && (
         <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 transition-all" onClick={() => setIsImageOpen(false)}>
           <button className="absolute top-6 right-6 text-white/80 hover:text-white text-4xl font-light transition z-10">×</button>
           <div className="relative max-w-2xl w-full">
-            <img src={variant.image} alt={variant.title} className="w-full bg-white shadow-2xl object-cover" />
+            <img src={variant.image} alt={variant.title} className="w-full bg-white shadow-2xl object-contain" />
           </div>
         </div>
       )}
 
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start relative z-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-12 gap-6 lg:gap-8 items-start relative z-10">
         
-        {/* LEWA STRONA */}
+        {/* LEWA STRONA (Desktop) */}
         <div className="hidden lg:block lg:col-span-6 relative">
           <div className="sticky top-10">
             <div className="bg-white border border-[#DFDFDF] cursor-pointer group" onClick={() => setIsImageOpen(true)}>
@@ -169,41 +172,48 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
           </div>
         </div>
 
-        {/* PRAWA STRONA */}
-        <div className="lg:col-span-6 flex flex-col w-full">
+        {/* PRAWA STRONA (Content) */}
+        <div className="lg:col-span-6 flex flex-col w-full max-w-full overflow-hidden">
           
+          {/* Rating */}
           <div className="flex items-center text-xs lg:text-sm gap-2 mb-2 lg:mb-4">
             <div className="text-[#fdbc00] tracking-widest text-base lg:text-lg">★★★★★</div>
             <span className="font-medium text-gray-600">5,784+ opinii</span>
           </div>
 
-          <div className="flex justify-between items-start mb-3 lg:mb-4">
-            <h1 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-black leading-tight uppercase">
+          {/* Title & Price */}
+          <div className="flex justify-between items-start mb-3 lg:mb-4 gap-2">
+            <h1 className="text-xl sm:text-3xl lg:text-5xl font-bold tracking-tight text-black leading-tight uppercase flex-1 break-words">
               {variant.title} <br className="hidden lg:block"/>
               <span className="text-gray-500 text-sm lg:text-3xl block mt-1 lg:mt-2">{variant.highlight}</span>
             </h1>
             <div className="flex flex-col items-end gap-1 shrink-0">
-              <div className="text-2xl lg:text-3xl font-bold text-[#FF4000]">{variant.price.toFixed(2)} zł</div>
-              <div className="text-sm lg:text-xl text-[#8A8A8A] line-through">{variant.comparePrice.toFixed(2)} zł</div>
+              <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#FF4000]">{variant.price.toFixed(2)} zł</div>
+              <div className="text-xs sm:text-sm lg:text-xl text-[#8A8A8A] line-through">{variant.comparePrice.toFixed(2)} zł</div>
             </div>
           </div>
 
-          {/* Obrazek dla wersji mobilnej */}
-          <div className="block lg:hidden mb-4 cursor-pointer border border-[#DFDFDF] bg-[#F6F6F6] p-1" onClick={() => setIsImageOpen(true)}>
-             <img src={variant.image} alt={variant.title} className="w-full h-40 sm:h-56 object-cover" />
+          {/* Изображение для мобильной версии (ИСПРАВЛЕНО) */}
+          {/* Использован aspect-square и object-contain, чтобы картинка не вылезала за края экрана */}
+          <div className="block lg:hidden mb-5 cursor-pointer border border-[#DFDFDF] bg-[#F6F6F6] p-2 w-full" onClick={() => setIsImageOpen(true)}>
+             <img 
+               src={variant.image} 
+               alt={variant.title} 
+               className="w-full h-auto aspect-square object-contain" 
+             />
           </div>
 
-          {/* WYBÓR WARIANTU (4 KOLORY) */}
-          <div className="mb-4 lg:mt-6">
+          {/* WYBÓR WARIANTU */}
+          <div className="mb-5 lg:mt-6 w-full">
             <span className="hidden lg:block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">1. Wybierz kolor:</span>
-            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+            <div className="grid grid-cols-2 xs:grid-cols-4 sm:grid-cols-4 gap-2 w-full">
               {SCOOTER_VARIANTS.map((item) => {
                 const isActive = variant.id === item.id;
                 return (
                   <button
                     key={item.id}
                     onClick={() => setVariant(item)}
-                    className={`p-2 lg:p-3 text-center lg:text-left transition-all duration-200 border-2 flex flex-col justify-between bg-white ${
+                    className={`p-2 lg:p-3 text-center lg:text-left transition-all duration-200 border-2 flex flex-col justify-between bg-white w-full ${
                       isActive 
                         ? `${item.activeBorder} shadow-sm` 
                         : 'border-[#DFDFDF] hover:border-gray-400'
@@ -218,12 +228,14 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
             </div>
           </div>
 
-          {/* ILOŚĆ I KOSZYK */}
-          <div className="mb-6 lg:mt-8">
+          {/* ILOŚĆ I KOSZYK (ИСПРАВЛЕНО для узких экранов) */}
+          <div className="mb-6 lg:mt-8 w-full">
             <span className="hidden lg:block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">2. Ilość i zakup:</span>
             
-            <div className="flex gap-2 lg:gap-3 items-stretch w-full">
-              <div className="flex items-center bg-white border-2 border-black h-12 lg:h-14 w-24 lg:w-32 shrink-0">
+            {/* На очень узких экранах элементы встанут друг под другом, на экранах чуть шире - в ряд */}
+            <div className="flex flex-col xs:flex-row gap-2 lg:gap-3 items-stretch w-full">
+              {/* Селектор */}
+              <div className="flex items-center bg-white border-2 border-black h-12 lg:h-14 w-full xs:w-28 lg:w-32 shrink-0">
                 <button 
                   onClick={() => setQuantity(Math.max(1, quantity - 1))} 
                   className="w-1/3 h-full text-black font-bold text-lg lg:text-xl hover:bg-gray-100 transition flex items-center justify-center"
@@ -235,18 +247,19 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
                 >+</button>
               </div>
 
-              <form action="/api/checkout_sessions" method="POST" className="flex-1">
+              {/* Кнопка */}
+              <form action="/api/checkout_sessions" method="POST" className="flex-1 w-full">
                 <input type="hidden" name="quantity" value={quantity} />
                 <input type="hidden" name="variantId" value={variant.id} />
                 <button 
                   type="submit" 
-                  className="w-full h-12 lg:h-14 bg-[#FFF200] hover:bg-black text-black hover:text-white border-2 border-black font-bold text-[11px] lg:text-sm uppercase tracking-wider transition-colors duration-300 flex items-center justify-center gap-1 lg:gap-2 px-1"
+                  className="w-full h-12 lg:h-14 bg-[#FFF200] hover:bg-black text-black hover:text-white border-2 border-black font-bold text-[11px] lg:text-sm uppercase tracking-wider transition-colors duration-300 flex items-center justify-center gap-1 lg:gap-2 px-2"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 lg:w-5 lg:h-5" viewBox="0 0 20 20" fill="none">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 lg:w-5 lg:h-5 shrink-0" viewBox="0 0 20 20" fill="none">
                     <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16.608 9.421V6.906H3.392v8.016c0 .567.224 1.112.624 1.513.4.402.941.627 1.506.627H8.63M8.818 3h2.333c.618 0 1.212.247 1.649.686a2.35 2.35 0 0 1 .683 1.658v1.562H6.486V5.344c0-.622.246-1.218.683-1.658A2.33 2.33 0 0 1 8.82 3" />
                     <path stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" d="M14.608 12.563v5m2.5-2.5h-5" />
                   </svg>
-                  <span className="truncate">Dodaj do koszyka - {(variant.price * quantity).toFixed(2)} zł</span>
+                  <span className="truncate">Kup - {(variant.price * quantity).toFixed(2)} zł</span>
                 </button>
               </form>
             </div>

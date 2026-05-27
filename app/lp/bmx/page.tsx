@@ -2,55 +2,69 @@
 
 import { useState, useEffect } from 'react';
 
-// === МАССИВ ВАРИАНТОВ BMX (Сокращен до 3 для мобильной оптимизации) ===
-const BMX_VARIANTS = [
+// === МАССИВ ВАРИАНТОВ САМОКАТОВ (4 цвета по фото) ===
+const SCOOTER_VARIANTS = [
+  {
+    id: 'white',
+    badge: '⚪ Biały',
+    tag: 'Czysty Styl',
+    title: 'FINGER SCOOTER',
+    highlight: 'WHITE EDITION',
+    activeBorder: 'border-gray-300',
+    price: 129.99,
+    comparePrice: 159.99,
+    desc: 'Najwyższej klasy finger scooter zaprojektowany przez riderów, dla riderów. Posiada łożyska zapewniające ultrapłynne obroty i kontrolę.',
+    scienceSub: 'Aluminiowy Podest',
+    sensoryText: 'Matowe wykończenie z griptapem o wysokiej przyczepności. Idealnie wyważony do skomplikowanych ewolucji.',
+    image: 'https://static.wixstatic.com/media/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg/v1/fit/w_995,h_1083,q_90,enc_avif,quality_auto/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg', // ZMIEŃ NA ZDJĘCIE BIAŁEGO
+  },
   {
     id: 'black',
-    badge: '⚫ Stealth Black',
-    tag: 'Pro Park Edition',
-    title: 'FINGER BMX',
+    badge: '⚫ Czarny',
+    tag: 'Klasyczny Park',
+    title: 'FINGER SCOOTER',
     highlight: 'BLACK EDITION',
     activeBorder: 'border-black',
-    price: 30.00,
-    comparePrice: 37.00,
-    desc: 'Next-level finger BMX designed by riders, for riders. Featuring a bearing headset for ultra-smooth spin and control. Slight play (~1 mm) is part of the design and does not affect performance.',
-    scienceSub: 'Chromoly Steel',
-    sensoryText: 'Matte finish with high-grip pedals. Perfectly balanced for complex tailwhips and barspins.',
-    image: 'https://tailwhip.pro/cdn/shop/files/4AAE3CCF-E097-496E-AB25-086CBF770B6A.jpg',
+    price: 129.99,
+    comparePrice: 159.99,
+    desc: 'Ciemna, elegancka i gotowa na każdy grind. Czarna edycja to klasyk, który nigdy nie wychodzi z mody na fingerparku.',
+    scienceSub: 'Stalowa Kierownica',
+    sensoryText: 'Gładka, solidna tekstura. Wytrzymuje najcięższe lądowania i długie grindy.',
+    image: 'https://static.wixstatic.com/media/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg/v1/fit/w_995,h_1083,q_90,enc_avif,quality_auto/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg', // ZMIEŃ NA ZDJĘCIE CZARNEGO
   },
   {
-    id: 'oilslick',
-    badge: '🌈 Oil Slick',
-    tag: 'Premium Finish',
-    title: 'FINGER BMX',
-    highlight: 'OIL SLICK',
-    activeBorder: 'border-indigo-500',
-    price: 35.00,
-    comparePrice: 42.00,
-    desc: 'Stand out at the fingerpark with the eye-catching Oil Slick edition. Same pro-level bearing headset, upgraded mesmerizing colorway.',
-    scienceSub: 'Titanium Anodized',
-    sensoryText: 'Smooth glossy texture that changes color depending on the lighting. Ultimate flex for your clips.',
-    image: 'https://tailwhip.pro/cdn/shop/files/finger-bmx-oil-slick-4806565.jpg',
+    id: 'orange',
+    badge: '🟠 Pomarańczowy',
+    tag: 'Neonowy Zawodnik',
+    title: 'FINGER SCOOTER',
+    highlight: 'ORANGE EDITION',
+    activeBorder: 'border-orange-500',
+    price: 129.99,
+    comparePrice: 159.99,
+    desc: 'Wyróżnij się z tłumu. Jasnopomarańczowy podest z kontrastującymi czerwonymi kółkami. Zbudowany z myślą o przyciąganiu uwagi.',
+    scienceSub: 'Wzmocniona Główka',
+    sensoryText: 'Jaskrawy kolor z czerwonymi akcentami. Idealny do nagrywania klipów.',
+    image: 'https://static.wixstatic.com/media/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg/v1/fit/w_995,h_1083,q_90,enc_avif,quality_auto/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg', // ZMIEŃ NA ZDJĘCIE POMARAŃCZOWEGO
   },
   {
-    id: 'red',
-    badge: '🔴 OG Red',
-    tag: 'Classic Street',
-    title: 'FINGER BMX',
-    highlight: 'CLASSIC RED',
-    activeBorder: 'border-red-600',
-    price: 30.00,
-    comparePrice: 37.00,
-    desc: 'The original street killer. Bright red frame with contrasting black tires. Built for heavy drops and fast grinds.',
-    scienceSub: 'Reinforced Dropouts',
-    sensoryText: 'High-gloss red paint job with standard grip tires. Feels solid and reliable on any surface.',
-    image: 'https://tailwhip.pro/cdn/shop/files/ChatGPT_Image_15_2026_._19_11_39.png',
+    id: 'blue',
+    badge: '🔵 Błękitny',
+    tag: 'Letni Vibe',
+    title: 'FINGER SCOOTER',
+    highlight: 'LIGHT BLUE',
+    activeBorder: 'border-blue-400',
+    price: 129.99,
+    comparePrice: 159.99,
+    desc: 'Świeży błękitny kolor idealny na letnie sesje. Zaprojektowany z dbałością o każdy najmniejszy szczegół.',
+    scienceSub: 'Precyzyjne Łożyska',
+    sensoryText: 'Lekka wizualnie, ale niezwykle mocna konstrukcja. Kółka zapewniają maksymalny flex.',
+    image: 'https://static.wixstatic.com/media/2504eb_aec674e181274514b4c86ac9a7409bfe~mv2.jpg/v1/fill/w_1200,h_898,q_90,enc_avif,quality_auto/2504eb_aec674e181274514b4c86ac9a7409bfe~mv2.jpg', // ZMIEŃ NA ZDJĘCIE BŁĘKITNEGO
   }
 ];
 
 export default function TailwhipBMXPage() {
   const [quantity, setQuantity] = useState(1);
-  const [activeVariant, setActiveVariant] = useState(BMX_VARIANTS[0]);
+  const [activeVariant, setActiveVariant] = useState(SCOOTER_VARIANTS[0]);
   const [showStickyCTA, setShowStickyCTA] = useState(false);
 
   useEffect(() => {
@@ -67,7 +81,6 @@ export default function TailwhipBMXPage() {
 
   return (
     <>
-      {/* Подключение шрифта Unbounded для точного соответствия макету */}
       <style dangerouslySetInnerHTML={{__html: `
         @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@300;400;500;600;700&display=swap');
         .font-unbounded { font-family: 'Unbounded', sans-serif; }
@@ -75,18 +88,18 @@ export default function TailwhipBMXPage() {
 
       <main className="min-h-screen bg-[#F6F6F6] text-black font-unbounded pb-24 lg:pb-0 selection:bg-[#FFF200] selection:text-black">
         
-        {/* Анонс бар */}
+        {/* Pasek ogłoszeń */}
         <div className="bg-black text-white text-center py-2 text-xs font-medium tracking-wider uppercase">
-          🔥 FREE SHIPPING OVER $45
+          🔥 DARMOWA DOSTAWA OD 200 ZŁ
         </div>
 
-        {/* Хедер */}
+        {/* Nagłówek */}
         <header className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex justify-between items-center border-b border-[#DFDFDF] bg-white lg:bg-transparent">
           <div className="text-xl lg:text-2xl font-bold tracking-widest">TAILWHIP</div>
           <nav className="hidden md:flex gap-8 text-sm font-medium uppercase">
-            <a href="#" className="hover:text-gray-600 transition">Shop</a>
-            <a href="#" className="hover:text-gray-600 transition">Shipping</a>
-            <a href="#" className="hover:text-gray-600 transition">Contact</a>
+            <a href="#" className="hover:text-gray-600 transition">Sklep</a>
+            <a href="#" className="hover:text-gray-600 transition">Dostawa</a>
+            <a href="#" className="hover:text-gray-600 transition">Kontakt</a>
           </nav>
           <div className="flex gap-4 text-lg">
             <button>🛒 (0)</button>
@@ -120,7 +133,7 @@ export default function TailwhipBMXPage() {
 }
 
 // ==========================================
-// 1. HERO SECTION (Оптимизирована для мобилок)
+// 1. HERO SECTION
 // ==========================================
 function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
   const [isImageOpen, setIsImageOpen] = useState(false);
@@ -128,7 +141,7 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
   return (
     <section className="relative pt-4 pb-10 lg:pt-12 lg:pb-20 border-b border-[#DFDFDF] bg-white lg:bg-transparent">
       
-      {/* Лайтбокс */}
+      {/* Lightbox */}
       {isImageOpen && (
         <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 transition-all" onClick={() => setIsImageOpen(false)}>
           <button className="absolute top-6 right-6 text-white/80 hover:text-white text-4xl font-light transition z-10">×</button>
@@ -140,7 +153,7 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
 
       <div className="mx-auto max-w-7xl px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start relative z-10">
         
-        {/* ЛЕВАЯ СТОРОНА: Медиа галерея (Только Десктоп) */}
+        {/* LEWA STRONA */}
         <div className="hidden lg:block lg:col-span-6 relative">
           <div className="sticky top-10">
             <div className="bg-white border border-[#DFDFDF] cursor-pointer group" onClick={() => setIsImageOpen(true)}>
@@ -150,49 +163,41 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
                 className="w-full object-cover aspect-[4/5] group-hover:opacity-95 transition-opacity duration-300" 
               />
               <div className="absolute bottom-4 right-4 bg-white border border-black p-2 text-xs font-bold shadow-sm">
-                🔍 Zoom
+                🔍 Powiększ
               </div>
-            </div>
-            {/* Имитация миниатюр */}
-            <div className="flex gap-2 mt-2">
-              <img src={variant.image} className="w-16 h-16 object-cover border-2 border-black cursor-pointer" alt="thumb" />
-              <div className="w-16 h-16 bg-gray-200 border border-[#DFDFDF] cursor-pointer"></div>
-              <div className="w-16 h-16 bg-gray-200 border border-[#DFDFDF] cursor-pointer"></div>
             </div>
           </div>
         </div>
 
-        {/* ПРАВАЯ СТОРОНА: Контент и выбор */}
+        {/* PRAWA STRONA */}
         <div className="lg:col-span-6 flex flex-col w-full">
           
-          {/* Рейтинг */}
           <div className="flex items-center text-xs lg:text-sm gap-2 mb-2 lg:mb-4">
             <div className="text-[#fdbc00] tracking-widest text-base lg:text-lg">★★★★★</div>
-            <span className="font-medium text-gray-600">5,784+ reviews</span>
+            <span className="font-medium text-gray-600">5,784+ opinii</span>
           </div>
 
-          {/* Заголовок и Цена (Сжато для мобильных в один блок) */}
           <div className="flex justify-between items-start mb-3 lg:mb-4">
             <h1 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-black leading-tight uppercase">
               {variant.title} <br className="hidden lg:block"/>
               <span className="text-gray-500 text-sm lg:text-3xl block mt-1 lg:mt-2">{variant.highlight}</span>
             </h1>
             <div className="flex flex-col items-end gap-1 shrink-0">
-              <div className="text-2xl lg:text-3xl font-bold text-[#FF4000]">${variant.price.toFixed(2)}</div>
-              <div className="text-sm lg:text-xl text-[#8A8A8A] line-through">${variant.comparePrice.toFixed(2)}</div>
+              <div className="text-2xl lg:text-3xl font-bold text-[#FF4000]">{variant.price.toFixed(2)} zł</div>
+              <div className="text-sm lg:text-xl text-[#8A8A8A] line-through">{variant.comparePrice.toFixed(2)} zł</div>
             </div>
           </div>
 
-          {/* Мобильная картинка (Компактная высота для видимости без прокрутки) */}
+          {/* Obrazek dla wersji mobilnej */}
           <div className="block lg:hidden mb-4 cursor-pointer border border-[#DFDFDF] bg-[#F6F6F6] p-1" onClick={() => setIsImageOpen(true)}>
              <img src={variant.image} alt={variant.title} className="w-full h-40 sm:h-56 object-cover" />
           </div>
 
-          {/* ВЫБОР ЦВЕТА (Интерактивная матрица - всегда 3 в ряд) */}
+          {/* WYBÓR WARIANTU (4 KOLORY) */}
           <div className="mb-4 lg:mt-6">
-            <span className="hidden lg:block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">1. Select Colorway:</span>
-            <div className="grid grid-cols-3 gap-2">
-              {BMX_VARIANTS.map((item) => {
+            <span className="hidden lg:block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">1. Wybierz kolor:</span>
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-2">
+              {SCOOTER_VARIANTS.map((item) => {
                 const isActive = variant.id === item.id;
                 return (
                   <button
@@ -207,21 +212,17 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
                     <span className={`text-[10px] lg:text-xs font-bold block truncate w-full ${isActive ? 'text-black' : 'text-gray-600'}`}>
                       {item.badge}
                     </span>
-                    <span className="hidden lg:block text-[10px] text-gray-400 mt-1 truncate w-full">
-                      {item.scienceSub}
-                    </span>
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* ВЫБОР КОЛИЧЕСТВА И КНОПКА КУПИТЬ */}
+          {/* ILOŚĆ I KOSZYK */}
           <div className="mb-6 lg:mt-8">
-            <span className="hidden lg:block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">2. Quantity & Checkout:</span>
+            <span className="hidden lg:block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">2. Ilość i zakup:</span>
             
             <div className="flex gap-2 lg:gap-3 items-stretch w-full">
-              {/* Селектор */}
               <div className="flex items-center bg-white border-2 border-black h-12 lg:h-14 w-24 lg:w-32 shrink-0">
                 <button 
                   onClick={() => setQuantity(Math.max(1, quantity - 1))} 
@@ -234,7 +235,6 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
                 >+</button>
               </div>
 
-              {/* Кнопка */}
               <form action="/api/checkout_sessions" method="POST" className="flex-1">
                 <input type="hidden" name="quantity" value={quantity} />
                 <input type="hidden" name="variantId" value={variant.id} />
@@ -246,35 +246,31 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
                     <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16.608 9.421V6.906H3.392v8.016c0 .567.224 1.112.624 1.513.4.402.941.627 1.506.627H8.63M8.818 3h2.333c.618 0 1.212.247 1.649.686a2.35 2.35 0 0 1 .683 1.658v1.562H6.486V5.344c0-.622.246-1.218.683-1.658A2.33 2.33 0 0 1 8.82 3" />
                     <path stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" d="M14.608 12.563v5m2.5-2.5h-5" />
                   </svg>
-                  <span className="truncate">Add to cart - ${(variant.price * quantity).toFixed(2)}</span>
+                  <span className="truncate">Dodaj do koszyka - {(variant.price * quantity).toFixed(2)} zł</span>
                 </button>
               </form>
             </div>
             
             <div className="mt-2 text-center text-[10px] lg:text-xs font-medium text-gray-500">
-              Shipping up to 12 days
+              Wysyłka do 12 dni roboczych
             </div>
           </div>
 
-          {/* Второстепенный контент (Сдвинут вниз, чтобы кнопка корзины была выше) */}
           <div className="border-t border-[#DFDFDF] pt-5 lg:mt-2">
-            {/* Перки */}
             <div className="text-xs lg:text-sm leading-relaxed font-medium mb-4 space-y-1">
-              <p>😱 One of a kind</p>
-              <p>🔥 Free Mini Backpack with your order</p>
-              <p>🛡️ 30 Days Money-Back Guarantee</p>
+              <p>😱 Jedyny w swoim rodzaju</p>
+              <p>🔥 Darmowy mini plecak do zamówienia</p>
+              <p>🛡️ 30 dni na zwrot pieniędzy</p>
             </div>
 
-            {/* Описание */}
             <p className="text-xs lg:text-sm text-gray-700 leading-relaxed mb-6">
               {variant.desc}
             </p>
 
-            {/* Accordion (About) */}
             <div className="border-y border-[#DFDFDF]">
               <details className="group">
                 <summary className="flex justify-between items-center font-bold cursor-pointer list-none py-4 text-sm">
-                  <span>About Product Specs</span>
+                  <span>Specyfikacja produktu</span>
                   <span className="transition group-open:rotate-180">
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M11 5.5L7 9.5L3 5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -282,11 +278,10 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
                   </span>
                 </summary>
                 <div className="text-xs lg:text-sm text-gray-700 pb-5 space-y-3">
-                  <p><strong>PRO Finger BMX V1 — Premium Edition</strong></p>
-                  <p>Next-level finger BMX designed by riders, for riders. Featuring real metal components for ultra-smooth control.</p>
-                  <p><strong>Specs:</strong><br/>– Metal alloy frame<br/>– Premium rubber tires<br/>– Real functioning pedals and chain</p>
-                  <p><strong>What’s included:</strong><br/>– Deck sticker pack (ride, swap, repeat)<br/>– Signature mini backpack tool</p>
-                  <p>Built for progression. Made to ride.</p>
+                  <p><strong>PRO Finger Scooter V1 — Premium Edition</strong></p>
+                  <p>Hulajnoga na palce zaprojektowana dla płynnej kontroli i realistycznych trików. Wyposażona w łożyska i gumowe chwyty.</p>
+                  <p><strong>Cechy:</strong><br/>– Aluminiowy deck<br/>– Kółka z łożyskami<br/>– Realistyczny griptape</p>
+                  <p><strong>W zestawie:</strong><br/>– Zestaw naklejek<br/>– Mini narzędzie do regulacji</p>
                 </div>
               </details>
             </div>
@@ -298,40 +293,37 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
   );
 }
 
-// ==========================================
-// Остальные секции оставлены без изменений
-// ==========================================
 function RidingExperience({ variant }: any) {
   return (
     <section className="py-12 sm:py-16 bg-white border-b border-[#DFDFDF]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-2xl mb-8">
-          <span className="text-xs font-bold text-[#FF4000] uppercase tracking-widest block mb-2">Riding Experience</span>
+          <span className="text-xs font-bold text-[#FF4000] uppercase tracking-widest block mb-2">Poczucie jazdy</span>
           <h2 className="text-2xl sm:text-3xl font-bold text-black tracking-tight">
-            Feel the street-level precision in your hands
+            Uliczna precyzja w Twoich dłoniach
           </h2>
         </div>
 
         <div className="grid sm:grid-cols-3 gap-6">
           <div className="bg-[#F6F6F6] p-6 border border-[#DFDFDF]">
             <div className="text-3xl mb-3">🛹</div>
-            <h3 className="text-sm font-bold text-black mb-2">Pro-Level Balance</h3>
+            <h3 className="text-sm font-bold text-black mb-2">Idealny Balans</h3>
             <p className="text-xs text-gray-600 leading-relaxed">
-              Perfectly weighted frame ensures realistic air-time mechanics. Whether you're doing tailwhips or manual combos, the bike stays locked to your fingers.
+              Perfekcyjnie wyważona konstrukcja zapewnia realistyczną mechanikę w powietrzu. Hulajnoga idealnie trzyma się palców podczas tailwhipów.
             </p>
           </div>
           <div className="bg-[#F6F6F6] p-6 border border-[#DFDFDF]">
             <div className="text-3xl mb-3">⚙️</div>
-            <h3 className="text-sm font-bold text-black mb-2">Tactile Feedback</h3>
+            <h3 className="text-sm font-bold text-black mb-2">Realistyczne Wyczucie</h3>
             <p className="text-xs text-gray-600 leading-relaxed">
               {variant.sensoryText}
             </p>
           </div>
           <div className="bg-[#F6F6F6] p-6 border border-[#DFDFDF]">
             <div className="text-3xl mb-3">🌬️</div>
-            <h3 className="text-sm font-bold text-black mb-2">Smooth Roll</h3>
+            <h3 className="text-sm font-bold text-black mb-2">Płynna Jazda</h3>
             <p className="text-xs text-gray-600 leading-relaxed">
-              Premium urethane wheels provide a soft, satisfying roll on wooden parks, concrete, or your office desk.
+              Koła premium zapewniają miękkie, satysfakcjonujące toczenie na drewnianych rampach lub Twoim biurku.
             </p>
           </div>
         </div>
@@ -349,52 +341,52 @@ function EngineeringDeepDive({ variant }: any) {
           
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <span className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-3">
-              // Engineering Specs
+              // Specyfikacja techniczna
             </span>
             <h2 className="text-3xl sm:text-4xl font-bold text-black tracking-tight leading-tight mb-4">
-              Why does hardware quality matter?
+              Dlaczego jakość materiałów ma znaczenie?
             </h2>
             <p className="text-sm text-gray-600 leading-relaxed mb-6">
-              Toy store finger bikes snap on the first drop. The Tailwhip PRO series uses real metal alloys and functional micro-components to withstand heavy sessions.
+              Plastikowe zabawki pękają przy pierwszym upadku. Seria PRO wykorzystuje prawdziwe stopy metali, aby wytrzymać najcięższe sesje.
             </p>
             <div className="p-4 bg-white border border-[#DFDFDF] flex gap-4 items-center">
               <div className="w-12 h-12 bg-[#FFF200] flex items-center justify-center text-black font-bold text-lg shrink-0 border border-black">
                 1:10
               </div>
               <p className="text-xs text-gray-800 leading-normal">
-                Perfect <span className="font-bold text-black">1:10 scale replica</span> geometry ensures real-world physics apply to your finger tricks.
+                Idealna geometria w skali <span className="font-bold text-black">1:10</span> sprawia, że fizyka z prawdziwego świata działa na Twoje palce.
               </p>
             </div>
           </div>
 
           <div className="lg:col-span-7 space-y-4 sm:space-y-6">
             <div className="p-6 bg-white border border-[#DFDFDF]">
-              <span className="text-[10px] font-bold bg-black text-white px-2 py-1 uppercase">Frame Material</span>
+              <span className="text-[10px] font-bold bg-black text-white px-2 py-1 uppercase">Materiał konstrukcyjny</span>
               <h3 className="text-base font-bold text-black mt-3 mb-2">
                 {variant.scienceSub} ({variant.highlight})
               </h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Die-cast alloy construction prevents bending. The weight distribution gives you the momentum needed for triple tailwhips without floating away.
+                Konstrukcja zapobiegająca wyginaniu. Dystrybucja masy daje odpowiedni pęd potrzebny do wykonywania podwójnych whipów.
               </p>
             </div>
 
             <div className="p-6 bg-white border border-[#DFDFDF]">
-              <span className="text-[10px] font-bold bg-black text-white px-2 py-1 uppercase">Drivetrain</span>
+              <span className="text-[10px] font-bold bg-black text-white px-2 py-1 uppercase">Układ jezdny</span>
               <h3 className="text-base font-bold text-black mt-3 mb-2">
-                Micro-Sprocket & Real Chain
+                Kółka z systemem łożysk
               </h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Fully functional drivetrain mechanics. Pedal backwards to engage the freewheel, pedal forwards to rotate the rear wheel. Absolute realism.
+                W pełni funkcjonalne, miniaturowe łożyska, które gwarantują płynne obroty bez zbędnych oporów.
               </p>
             </div>
 
             <div className="p-6 bg-white border border-[#DFDFDF]">
-              <span className="text-[10px] font-bold bg-black text-white px-2 py-1 uppercase">Contact Points</span>
+              <span className="text-[10px] font-bold bg-black text-white px-2 py-1 uppercase">Punkty styku</span>
               <h3 className="text-base font-bold text-black mt-3 mb-2">
-                TPR Rubber Grips & Tires
+                Gumowe chwyty (Grips)
               </h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                No cheap plastic. We use Thermoplastic Rubber for the grips and tires to ensure your fingers lock in, and your landings stick perfectly.
+                Zero taniego plastiku. Używamy gumy termoplastycznej, aby Twoje palce nie ześlizgiwały się podczas skomplikowanych ewolucji.
               </p>
             </div>
           </div>
@@ -407,15 +399,15 @@ function EngineeringDeepDive({ variant }: any) {
 
 function SocialProof() {
   const reviews = [
-    { name: "Justin M.", text: "The weight on this thing is insane. Feels like an actual BMX just shrunken down. Stomping flairs all day.", variant: "⚫ Stealth Black" },
-    { name: "Alex K.", text: "The oil slick paint job shines like crazy. Bearings are buttery smooth straight out of the box.", variant: "🌈 Oil Slick" },
-    { name: "Pete W.", text: "Finally a finger bike that doesn't break when I grind metal rails. The chrome frame is indestructible.", variant: "⚪ Chrome" }
+    { name: "Kuba M.", text: "Waga tego sprzętu jest niesamowita. Czuję się, jakbym jeździł na prawdziwej hulajnodze. Robię flairy cały dzień.", variant: "⚪ Biały" },
+    { name: "Olek K.", text: "Ciemne malowanie wygląda obłędnie. Łożyska są gładkie jak masło prosto z pudełka.", variant: "⚫ Czarny" },
+    { name: "Piotrek W.", text: "Nareszcie finger scooter, który nie łamie się, gdy robię grindy na metalowych rurkach. Zdecydowanie polecam.", variant: "🟠 Pomarańczowy" }
   ];
 
   return (
     <section className="py-16 bg-white border-b border-[#DFDFDF]">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 className="text-2xl sm:text-3xl font-bold text-black mb-8 text-center">Rider Reviews</h2>
+        <h2 className="text-2xl sm:text-3xl font-bold text-black mb-8 text-center">Opinie Riderów</h2>
         <div className="grid md:grid-cols-3 gap-6">
           {reviews.map((r, i) => (
             <div key={i} className="bg-[#F6F6F6] p-6 border border-[#DFDFDF]">
@@ -437,19 +429,19 @@ function ProTips() {
   return (
     <section className="py-16 bg-[#F6F6F6] border-b border-[#DFDFDF]">
       <div className="mx-auto max-w-5xl px-4 text-center">
-        <h2 className="text-2xl sm:text-3xl font-bold text-black mb-8">Setup & Shred</h2>
+        <h2 className="text-2xl sm:text-3xl font-bold text-black mb-8">Przygotowanie i Jazda</h2>
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
           <div className="bg-white p-6 border border-[#DFDFDF]">
-            <h3 className="text-sm font-bold text-black mb-2">01. Unbox & Inspect</h3>
-            <p className="text-xs text-gray-600">Take it out of the collector's box. Check the tire pressure (kidding, they're solid rubber).</p>
+            <h3 className="text-sm font-bold text-black mb-2">01. Rozpakuj i sprawdź</h3>
+            <p className="text-xs text-gray-600">Wyjmij ją z pudełka kolekcjonerskiego i przygotuj na pierwszą jazdę.</p>
           </div>
           <div className="bg-white p-6 border border-[#DFDFDF]">
-            <h3 className="text-sm font-bold text-[#FF4000] mb-2">02. Micro-Tuning</h3>
-            <p className="text-xs text-gray-600">Use the included mini-tool from your backpack to adjust the bar angle to your preference.</p>
+            <h3 className="text-sm font-bold text-[#FF4000] mb-2">02. Mikro-Tuning</h3>
+            <p className="text-xs text-gray-600">Użyj dołączonego mini-narzędzia, aby dostosować dokręcenie kółek do własnych preferencji.</p>
           </div>
           <div className="bg-white p-6 border border-[#DFDFDF]">
-            <h3 className="text-sm font-bold text-black mb-2">03. Hit the Park</h3>
-            <p className="text-xs text-gray-600">Start with bunny hops, work your way up to tailwhips. Tag us on TikTok to get featured.</p>
+            <h3 className="text-sm font-bold text-black mb-2">03. Uderz na Park</h3>
+            <p className="text-xs text-gray-600">Zacznij od bunny hopów i przejdź do tailwhipów. Oznacz nas na TikToku, aby zostać udostępnionym!</p>
           </div>
         </div>
       </div>
@@ -461,11 +453,11 @@ function FinalCloseSection({ quantity, setQuantity, variant }: any) {
   return (
     <section className="relative py-20 bg-white">
       <div className="mx-auto max-w-lg px-4 text-center relative z-10">
-        <h2 className="text-3xl sm:text-4xl font-bold text-black mb-6 uppercase">Ready to ride?</h2>
+        <h2 className="text-3xl sm:text-4xl font-bold text-black mb-6 uppercase">Gotowy do jazdy?</h2>
         
         <div className="bg-[#F6F6F6] p-6 border-2 border-black">
           <div className="flex items-center justify-between bg-white p-3 border border-[#DFDFDF] mb-6">
-            <span className="text-sm font-bold text-black">Quantity:</span>
+            <span className="text-sm font-bold text-black">Ilość:</span>
             <div className="flex items-center gap-2">
               <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-10 h-10 border border-black bg-[#F6F6F6] text-black font-bold hover:bg-black hover:text-white transition">−</button>
               <span className="text-base font-bold text-black w-8 text-center">{quantity}</span>
@@ -477,7 +469,7 @@ function FinalCloseSection({ quantity, setQuantity, variant }: any) {
             <input type="hidden" name="quantity" value={quantity} />
             <input type="hidden" name="variantId" value={variant.id} />
             <button type="submit" className="w-full py-4 bg-[#FFF200] hover:bg-black text-black hover:text-white border-2 border-black font-bold text-sm uppercase tracking-wider transition-colors duration-300">
-              Checkout - ${(variant.price * quantity).toFixed(2)}
+              Kup teraz - {(variant.price * quantity).toFixed(2)} zł
             </button>
           </form>
         </div>
@@ -498,7 +490,7 @@ function StickyCTA({ quantity, setQuantity, variant, isVisible }: any) {
           <img src={variant.image} alt="" className="w-10 h-10 object-cover border border-[#DFDFDF]" />
           <div className="hidden xs:block">
             <span className="text-xs font-bold text-black block uppercase">{variant.badge}</span>
-            <span className="text-[10px] text-gray-500 block font-bold">${(variant.price * quantity).toFixed(2)}</span>
+            <span className="text-[10px] text-gray-500 block font-bold">{(variant.price * quantity).toFixed(2)} zł</span>
           </div>
         </div>
 
@@ -513,7 +505,7 @@ function StickyCTA({ quantity, setQuantity, variant, isVisible }: any) {
             <input type="hidden" name="quantity" value={quantity} />
             <input type="hidden" name="variantId" value={variant.id} />
             <button type="submit" className="h-10 px-4 bg-[#FFF200] hover:bg-black text-black hover:text-white border border-black font-bold text-xs uppercase tracking-wider transition-colors">
-              Buy Now
+              Kup Teraz
             </button>
           </form>
         </div>

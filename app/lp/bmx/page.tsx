@@ -16,7 +16,7 @@ const SCOOTER_VARIANTS = [
     desc: 'Najwyższej klasy finger scooter zaprojektowany przez riderów, dla riderów. Posiada łożyska zapewniające ultrapłynne obroty i kontrolę.',
     scienceSub: 'Aluminiowy Podest',
     sensoryText: 'Matowe wykończenie z griptapem o wysokiej przyczepności. Idealnie wyważony do skomplikowanych ewolucji.',
-    image: 'https://static.wixstatic.com/media/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg/v1/fit/w_995,h_1083,q_90,enc_avif,quality_auto/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg', // ZMIEŃ NA ZDJĘCIE BIAŁEGO
+    image: 'https://static.wixstatic.com/media/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg/v1/fit/w_995,h_1083,q_90,enc_avif,quality_auto/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg',
   },
   {
     id: 'black',
@@ -30,7 +30,7 @@ const SCOOTER_VARIANTS = [
     desc: 'Ciemna, elegancka i gotowa na każdy grind. Czarna edycja to klasyk, który nigdy nie wychodzi z mody na fingerparku.',
     scienceSub: 'Stalowa Kierownica',
     sensoryText: 'Gładka, solidna tekstura. Wytrzymuje najcięższe lądowania i długie grindy.',
-    image: 'https://static.wixstatic.com/media/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg/v1/fit/w_995,h_1083,q_90,enc_avif,quality_auto/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg', // ZMIEŃ NA ZDJĘCIE CZARNEGO
+    image: 'https://static.wixstatic.com/media/2504eb_337a8c98314c45bb8b2e107f1a21798b~mv2.jpg/v1/fill/w_1200,h_898,q_90,enc_avif,quality_auto/2504eb_337a8c98314c45bb8b2e107f1a21798b~mv2.jpg',
   },
   {
     id: 'orange',
@@ -44,7 +44,7 @@ const SCOOTER_VARIANTS = [
     desc: 'Wyróżnij się z tłumu. Jasnopomarańczowy podest z kontrastującymi czerwonymi kółkami. Zbudowany z myślą o przyciąganiu uwagi.',
     scienceSub: 'Wzmocniona Główka',
     sensoryText: 'Jaskrawy kolor z czerwonymi akcentami. Idealny do nagrywania klipów.',
-    image: 'https://static.wixstatic.com/media/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg/v1/fit/w_995,h_1083,q_90,enc_avif,quality_auto/2504eb_57e5fd204db84c84bf4a6fcc6e006d38~mv2.jpg', // ZMIEŃ NA ZDJĘCIE POMARAŃCZOWEGO
+    image: 'https://static.wixstatic.com/media/2504eb_7effe330e7dd4b3080cd5f6221304ede~mv2.jpg/v1/fill/w_1200,h_898,q_90,enc_avif,quality_auto/2504eb_7effe330e7dd4b3080cd5f6221304ede~mv2.jpg',
   },
   {
     id: 'blue',
@@ -58,7 +58,7 @@ const SCOOTER_VARIANTS = [
     desc: 'Świeży błękitny kolor idealny na letnie sesje. Zaprojektowany z dbałością o każdy najmniejszy szczegół.',
     scienceSub: 'Precyzyjne Łożyska',
     sensoryText: 'Lekka wizualnie, ale niezwykle mocna konstrukcja. Kółka zapewniają maksymalny flex.',
-    image: 'https://static.wixstatic.com/media/2504eb_aec674e181274514b4c86ac9a7409bfe~mv2.jpg/v1/fill/w_1200,h_898,q_90,enc_avif,quality_auto/2504eb_aec674e181274514b4c86ac9a7409bfe~mv2.jpg', // ZMIEŃ NA ZDJĘCIE BŁĘKITNEGO
+    image: 'https://static.wixstatic.com/media/2504eb_aec674e181274514b4c86ac9a7409bfe~mv2.jpg/v1/fill/w_1200,h_898,q_90,enc_avif,quality_auto/2504eb_aec674e181274514b4c86ac9a7409bfe~mv2.jpg',
   }
 ];
 
@@ -86,10 +86,11 @@ export default function TailwhipBMXPage() {
         .font-unbounded { font-family: 'Unbounded', sans-serif; }
       `}} />
 
-      <main className="min-h-screen bg-[#F6F6F6] text-black font-unbounded pb-24 lg:pb-0 selection:bg-[#FFF200] selection:text-black">
+      {/* overflow-hidden предотвращает горизонтальный скролл на мобильных */}
+      <main className="min-h-screen bg-[#F6F6F6] text-black font-unbounded pb-24 lg:pb-0 selection:bg-[#FFF200] selection:text-black overflow-x-hidden w-full">
         
         {/* Pasek ogłoszeń */}
-        <div className="bg-black text-white text-center py-2 text-xs font-medium tracking-wider uppercase">
+        <div className="bg-black text-white text-center py-2 text-[10px] sm:text-xs font-medium tracking-wider uppercase px-2">
           🔥 DARMOWA DOSTAWA OD 200 ZŁ
         </div>
 
@@ -101,7 +102,7 @@ export default function TailwhipBMXPage() {
             <a href="#" className="hover:text-gray-600 transition">Dostawa</a>
             <a href="#" className="hover:text-gray-600 transition">Kontakt</a>
           </nav>
-          <div className="flex gap-4 text-lg">
+          <div className="flex gap-4 text-base sm:text-lg">
             <button>🛒 (0)</button>
           </div>
         </header>
@@ -135,21 +136,18 @@ export default function TailwhipBMXPage() {
 // ==========================================
 // 1. HERO SECTION
 // ==========================================
-// ==========================================
-// 1. HERO SECTION (Исправлена для мобильных)
-// ==========================================
 function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
   const [isImageOpen, setIsImageOpen] = useState(false);
 
   return (
-    <section className="relative pt-4 pb-10 lg:pt-12 lg:pb-20 border-b border-[#DFDFDF] bg-white lg:bg-transparent overflow-hidden">
+    <section className="relative pt-4 pb-10 lg:pt-12 lg:pb-20 border-b border-[#DFDFDF] bg-white lg:bg-transparent w-full">
       
       {/* Lightbox */}
       {isImageOpen && (
         <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm flex items-center justify-center p-4 transition-all" onClick={() => setIsImageOpen(false)}>
           <button className="absolute top-6 right-6 text-white/80 hover:text-white text-4xl font-light transition z-10">×</button>
           <div className="relative max-w-2xl w-full">
-            <img src={variant.image} alt={variant.title} className="w-full bg-white shadow-2xl object-contain" />
+            <img src={variant.image} alt={variant.title} className="w-full bg-white shadow-2xl object-contain max-h-[80vh]" />
           </div>
         </div>
       )}
@@ -172,54 +170,48 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
           </div>
         </div>
 
-        {/* PRAWA STRONA (Content) */}
-        <div className="lg:col-span-6 flex flex-col w-full max-w-full overflow-hidden">
+        {/* PRAWA STRONA (Mobilka i Desktop) */}
+        <div className="lg:col-span-6 flex flex-col w-full min-w-0">
           
-          {/* Rating */}
-          <div className="flex items-center text-xs lg:text-sm gap-2 mb-2 lg:mb-4">
-            <div className="text-[#fdbc00] tracking-widest text-base lg:text-lg">★★★★★</div>
+          <div className="flex items-center text-[10px] sm:text-sm gap-2 mb-2 lg:mb-4">
+            <div className="text-[#fdbc00] tracking-widest text-sm sm:text-lg">★★★★★</div>
             <span className="font-medium text-gray-600">5,784+ opinii</span>
           </div>
 
-          {/* Title & Price */}
-          <div className="flex justify-between items-start mb-3 lg:mb-4 gap-2">
-            <h1 className="text-xl sm:text-3xl lg:text-5xl font-bold tracking-tight text-black leading-tight uppercase flex-1 break-words">
+          <div className="flex flex-col sm:flex-row sm:justify-between items-start mb-3 lg:mb-4 gap-2">
+            <h1 className="text-xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-black leading-tight uppercase break-words w-full sm:w-auto">
               {variant.title} <br className="hidden lg:block"/>
-              <span className="text-gray-500 text-sm lg:text-3xl block mt-1 lg:mt-2">{variant.highlight}</span>
+              <span className="text-gray-500 text-xs sm:text-sm lg:text-3xl block mt-1">{variant.highlight}</span>
             </h1>
-            <div className="flex flex-col items-end gap-1 shrink-0">
-              <div className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#FF4000]">{variant.price.toFixed(2)} zł</div>
+            <div className="flex flex-row sm:flex-col items-center sm:items-end gap-2 sm:gap-1 shrink-0 w-full sm:w-auto mt-1 sm:mt-0">
+              <div className="text-2xl lg:text-3xl font-bold text-[#FF4000]">{variant.price.toFixed(2)} zł</div>
               <div className="text-xs sm:text-sm lg:text-xl text-[#8A8A8A] line-through">{variant.comparePrice.toFixed(2)} zł</div>
             </div>
           </div>
 
-          {/* Изображение для мобильной версии (ИСПРАВЛЕНО) */}
-          {/* Использован aspect-square и object-contain, чтобы картинка не вылезала за края экрана */}
-          <div className="block lg:hidden mb-5 cursor-pointer border border-[#DFDFDF] bg-[#F6F6F6] p-2 w-full" onClick={() => setIsImageOpen(true)}>
-             <img 
-               src={variant.image} 
-               alt={variant.title} 
-               className="w-full h-auto aspect-square object-contain" 
-             />
+          {/* Obrazek dla wersji mobilnej */}
+          <div className="block lg:hidden mb-4 cursor-pointer border border-[#DFDFDF] bg-[#F6F6F6] p-1 w-full" onClick={() => setIsImageOpen(true)}>
+             <img src={variant.image} alt={variant.title} className="w-full h-48 object-cover" />
           </div>
 
-          {/* WYBÓR WARIANTU */}
-          <div className="mb-5 lg:mt-6 w-full">
+          {/* WYBÓR WARIANTU (4 KOLORY) */}
+          <div className="mb-4 lg:mt-6 w-full">
             <span className="hidden lg:block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">1. Wybierz kolor:</span>
-            <div className="grid grid-cols-2 xs:grid-cols-4 sm:grid-cols-4 gap-2 w-full">
+            {/* grid-cols-2 на мобильных, grid-cols-4 на десктопе, чтобы не сжимать кнопки */}
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 w-full">
               {SCOOTER_VARIANTS.map((item) => {
                 const isActive = variant.id === item.id;
                 return (
                   <button
                     key={item.id}
                     onClick={() => setVariant(item)}
-                    className={`p-2 lg:p-3 text-center lg:text-left transition-all duration-200 border-2 flex flex-col justify-between bg-white w-full ${
+                    className={`p-2 lg:p-3 text-center transition-all duration-200 border-2 flex items-center justify-center bg-white ${
                       isActive 
                         ? `${item.activeBorder} shadow-sm` 
                         : 'border-[#DFDFDF] hover:border-gray-400'
                     }`}
                   >
-                    <span className={`text-[10px] lg:text-xs font-bold block truncate w-full ${isActive ? 'text-black' : 'text-gray-600'}`}>
+                    <span className={`text-[10px] sm:text-xs font-bold truncate w-full ${isActive ? 'text-black' : 'text-gray-600'}`}>
                       {item.badge}
                     </span>
                   </button>
@@ -228,38 +220,40 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
             </div>
           </div>
 
-          {/* ILOŚĆ I KOSZYK (ИСПРАВЛЕНО для узких экранов) */}
+          {/* ILOŚĆ I KOSZYK */}
           <div className="mb-6 lg:mt-8 w-full">
             <span className="hidden lg:block text-xs font-bold text-gray-500 uppercase tracking-wider mb-3">2. Ilość i zakup:</span>
             
-            {/* На очень узких экранах элементы встанут друг под другом, на экранах чуть шире - в ряд */}
-            <div className="flex flex-col xs:flex-row gap-2 lg:gap-3 items-stretch w-full">
-              {/* Селектор */}
-              <div className="flex items-center bg-white border-2 border-black h-12 lg:h-14 w-full xs:w-28 lg:w-32 shrink-0">
+            <div className="flex gap-2 items-stretch w-full">
+              {/* Селектор количества - уменьшен для мобильных */}
+              <div className="flex items-center bg-white border-2 border-black h-12 lg:h-14 w-[80px] sm:w-[120px] shrink-0">
                 <button 
                   onClick={() => setQuantity(Math.max(1, quantity - 1))} 
-                  className="w-1/3 h-full text-black font-bold text-lg lg:text-xl hover:bg-gray-100 transition flex items-center justify-center"
+                  className="w-1/3 h-full text-black font-bold text-base sm:text-xl hover:bg-gray-100 transition"
                 >−</button>
-                <span className="w-1/3 text-center text-black font-bold text-sm lg:text-base">{quantity}</span>
+                <span className="w-1/3 text-center text-black font-bold text-xs sm:text-base">{quantity}</span>
                 <button 
                   onClick={() => setQuantity(quantity + 1)} 
-                  className="w-1/3 h-full text-black font-bold text-lg lg:text-xl hover:bg-gray-100 transition flex items-center justify-center"
+                  className="w-1/3 h-full text-black font-bold text-base sm:text-xl hover:bg-gray-100 transition"
                 >+</button>
               </div>
 
-              {/* Кнопка */}
-              <form action="/api/checkout_sessions" method="POST" className="flex-1 w-full">
+              {/* Кнопка покупки - адаптивный текст */}
+              <form action="/api/checkout_sessions" method="POST" className="flex-1 min-w-0">
                 <input type="hidden" name="quantity" value={quantity} />
                 <input type="hidden" name="variantId" value={variant.id} />
                 <button 
                   type="submit" 
-                  className="w-full h-12 lg:h-14 bg-[#FFF200] hover:bg-black text-black hover:text-white border-2 border-black font-bold text-[11px] lg:text-sm uppercase tracking-wider transition-colors duration-300 flex items-center justify-center gap-1 lg:gap-2 px-2"
+                  className="w-full h-12 lg:h-14 bg-[#FFF200] hover:bg-black text-black hover:text-white border-2 border-black font-bold text-[10px] sm:text-xs lg:text-sm uppercase tracking-wider transition-colors duration-300 flex items-center justify-center gap-1 sm:gap-2 px-1"
                 >
-                  <svg xmlns="http://www.w3.org/2000/svg" className="w-4 h-4 lg:w-5 lg:h-5 shrink-0" viewBox="0 0 20 20" fill="none">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="w-3.5 h-3.5 sm:w-4 sm:h-4 lg:w-5 lg:h-5 shrink-0" viewBox="0 0 20 20" fill="none">
                     <path stroke="currentColor" strokeLinecap="round" strokeLinejoin="round" strokeWidth="1.5" d="M16.608 9.421V6.906H3.392v8.016c0 .567.224 1.112.624 1.513.4.402.941.627 1.506.627H8.63M8.818 3h2.333c.618 0 1.212.247 1.649.686a2.35 2.35 0 0 1 .683 1.658v1.562H6.486V5.344c0-.622.246-1.218.683-1.658A2.33 2.33 0 0 1 8.82 3" />
                     <path stroke="currentColor" strokeLinecap="round" strokeWidth="1.5" d="M14.608 12.563v5m2.5-2.5h-5" />
                   </svg>
-                  <span className="truncate">Kup - {(variant.price * quantity).toFixed(2)} zł</span>
+                  <span className="truncate">
+                    <span className="sm:hidden">Kup - {(variant.price * quantity).toFixed(0)} zł</span>
+                    <span className="hidden sm:inline">Dodaj do koszyka - {(variant.price * quantity).toFixed(2)} zł</span>
+                  </span>
                 </button>
               </form>
             </div>
@@ -269,7 +263,7 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
             </div>
           </div>
 
-          <div className="border-t border-[#DFDFDF] pt-5 lg:mt-2">
+          <div className="border-t border-[#DFDFDF] pt-5 lg:mt-2 w-full">
             <div className="text-xs lg:text-sm leading-relaxed font-medium mb-4 space-y-1">
               <p>😱 Jedyny w swoim rodzaju</p>
               <p>🔥 Darmowy mini plecak do zamówienia</p>
@@ -284,7 +278,7 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
               <details className="group">
                 <summary className="flex justify-between items-center font-bold cursor-pointer list-none py-4 text-sm">
                   <span>Specyfikacja produktu</span>
-                  <span className="transition group-open:rotate-180">
+                  <span className="transition group-open:rotate-180 shrink-0">
                     <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                       <path d="M11 5.5L7 9.5L3 5.5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
@@ -306,9 +300,12 @@ function HeroSection({ quantity, setQuantity, variant, setVariant }: any) {
   );
 }
 
+// ==========================================
+// RIDING EXPERIENCE
+// ==========================================
 function RidingExperience({ variant }: any) {
   return (
-    <section className="py-12 sm:py-16 bg-white border-b border-[#DFDFDF]">
+    <section className="py-12 sm:py-16 bg-white border-b border-[#DFDFDF] w-full overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         <div className="max-w-2xl mb-8">
           <span className="text-xs font-bold text-[#FF4000] uppercase tracking-widest block mb-2">Poczucie jazdy</span>
@@ -317,23 +314,23 @@ function RidingExperience({ variant }: any) {
           </h2>
         </div>
 
-        <div className="grid sm:grid-cols-3 gap-6">
-          <div className="bg-[#F6F6F6] p-6 border border-[#DFDFDF]">
-            <div className="text-3xl mb-3">🛹</div>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          <div className="bg-[#F6F6F6] p-5 sm:p-6 border border-[#DFDFDF]">
+            <div className="text-2xl sm:text-3xl mb-3">🛹</div>
             <h3 className="text-sm font-bold text-black mb-2">Idealny Balans</h3>
             <p className="text-xs text-gray-600 leading-relaxed">
               Perfekcyjnie wyważona konstrukcja zapewnia realistyczną mechanikę w powietrzu. Hulajnoga idealnie trzyma się palców podczas tailwhipów.
             </p>
           </div>
-          <div className="bg-[#F6F6F6] p-6 border border-[#DFDFDF]">
-            <div className="text-3xl mb-3">⚙️</div>
+          <div className="bg-[#F6F6F6] p-5 sm:p-6 border border-[#DFDFDF]">
+            <div className="text-2xl sm:text-3xl mb-3">⚙️</div>
             <h3 className="text-sm font-bold text-black mb-2">Realistyczne Wyczucie</h3>
             <p className="text-xs text-gray-600 leading-relaxed">
               {variant.sensoryText}
             </p>
           </div>
-          <div className="bg-[#F6F6F6] p-6 border border-[#DFDFDF]">
-            <div className="text-3xl mb-3">🌬️</div>
+          <div className="bg-[#F6F6F6] p-5 sm:p-6 border border-[#DFDFDF]">
+            <div className="text-2xl sm:text-3xl mb-3">🌬️</div>
             <h3 className="text-sm font-bold text-black mb-2">Płynna Jazda</h3>
             <p className="text-xs text-gray-600 leading-relaxed">
               Koła premium zapewniają miękkie, satysfakcjonujące toczenie na drewnianych rampach lub Twoim biurku.
@@ -345,25 +342,28 @@ function RidingExperience({ variant }: any) {
   );
 }
 
+// ==========================================
+// ENGINEERING
+// ==========================================
 function EngineeringDeepDive({ variant }: any) {
   return (
-    <section className="py-12 sm:py-20 bg-[#F6F6F6] border-b border-[#DFDFDF]">
+    <section className="py-12 sm:py-20 bg-[#F6F6F6] border-b border-[#DFDFDF] w-full overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
         
-        <div className="grid lg:grid-cols-12 gap-10 items-start">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-10 items-start">
           
           <div className="lg:col-span-5 lg:sticky lg:top-24">
             <span className="text-xs font-bold text-gray-500 uppercase tracking-widest block mb-3">
               // Specyfikacja techniczna
             </span>
-            <h2 className="text-3xl sm:text-4xl font-bold text-black tracking-tight leading-tight mb-4">
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-black tracking-tight leading-tight mb-4">
               Dlaczego jakość materiałów ma znaczenie?
             </h2>
             <p className="text-sm text-gray-600 leading-relaxed mb-6">
               Plastikowe zabawki pękają przy pierwszym upadku. Seria PRO wykorzystuje prawdziwe stopy metali, aby wytrzymać najcięższe sesje.
             </p>
             <div className="p-4 bg-white border border-[#DFDFDF] flex gap-4 items-center">
-              <div className="w-12 h-12 bg-[#FFF200] flex items-center justify-center text-black font-bold text-lg shrink-0 border border-black">
+              <div className="w-10 h-10 sm:w-12 sm:h-12 bg-[#FFF200] flex items-center justify-center text-black font-bold text-sm sm:text-lg shrink-0 border border-black">
                 1:10
               </div>
               <p className="text-xs text-gray-800 leading-normal">
@@ -372,33 +372,33 @@ function EngineeringDeepDive({ variant }: any) {
             </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-4 sm:space-y-6">
-            <div className="p-6 bg-white border border-[#DFDFDF]">
-              <span className="text-[10px] font-bold bg-black text-white px-2 py-1 uppercase">Materiał konstrukcyjny</span>
-              <h3 className="text-base font-bold text-black mt-3 mb-2">
+          <div className="lg:col-span-7 space-y-4">
+            <div className="p-5 sm:p-6 bg-white border border-[#DFDFDF]">
+              <span className="text-[10px] font-bold bg-black text-white px-2 py-1 uppercase inline-block mb-2">Materiał konstrukcyjny</span>
+              <h3 className="text-sm sm:text-base font-bold text-black mb-2">
                 {variant.scienceSub} ({variant.highlight})
               </h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                 Konstrukcja zapobiegająca wyginaniu. Dystrybucja masy daje odpowiedni pęd potrzebny do wykonywania podwójnych whipów.
               </p>
             </div>
 
-            <div className="p-6 bg-white border border-[#DFDFDF]">
-              <span className="text-[10px] font-bold bg-black text-white px-2 py-1 uppercase">Układ jezdny</span>
-              <h3 className="text-base font-bold text-black mt-3 mb-2">
+            <div className="p-5 sm:p-6 bg-white border border-[#DFDFDF]">
+              <span className="text-[10px] font-bold bg-black text-white px-2 py-1 uppercase inline-block mb-2">Układ jezdny</span>
+              <h3 className="text-sm sm:text-base font-bold text-black mb-2">
                 Kółka z systemem łożysk
               </h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                 W pełni funkcjonalne, miniaturowe łożyska, które gwarantują płynne obroty bez zbędnych oporów.
               </p>
             </div>
 
-            <div className="p-6 bg-white border border-[#DFDFDF]">
-              <span className="text-[10px] font-bold bg-black text-white px-2 py-1 uppercase">Punkty styku</span>
-              <h3 className="text-base font-bold text-black mt-3 mb-2">
+            <div className="p-5 sm:p-6 bg-white border border-[#DFDFDF]">
+              <span className="text-[10px] font-bold bg-black text-white px-2 py-1 uppercase inline-block mb-2">Punkty styku</span>
+              <h3 className="text-sm sm:text-base font-bold text-black mb-2">
                 Gumowe chwyty (Grips)
               </h3>
-              <p className="text-sm text-gray-600 leading-relaxed">
+              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed">
                 Zero taniego plastiku. Używamy gumy termoplastycznej, aby Twoje palce nie ześlizgiwały się podczas skomplikowanych ewolucji.
               </p>
             </div>
@@ -410,6 +410,9 @@ function EngineeringDeepDive({ variant }: any) {
   );
 }
 
+// ==========================================
+// SOCIAL PROOF
+// ==========================================
 function SocialProof() {
   const reviews = [
     { name: "Kuba M.", text: "Waga tego sprzętu jest niesamowita. Czuję się, jakbym jeździł na prawdziwej hulajnodze. Robię flairy cały dzień.", variant: "⚪ Biały" },
@@ -418,18 +421,18 @@ function SocialProof() {
   ];
 
   return (
-    <section className="py-16 bg-white border-b border-[#DFDFDF]">
+    <section className="py-12 sm:py-16 bg-white border-b border-[#DFDFDF] w-full overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <h2 className="text-2xl sm:text-3xl font-bold text-black mb-8 text-center">Opinie Riderów</h2>
-        <div className="grid md:grid-cols-3 gap-6">
+        <h2 className="text-2xl sm:text-3xl font-bold text-black mb-6 sm:mb-8 text-center">Opinie Riderów</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 sm:gap-6">
           {reviews.map((r, i) => (
-            <div key={i} className="bg-[#F6F6F6] p-6 border border-[#DFDFDF]">
+            <div key={i} className="bg-[#F6F6F6] p-5 sm:p-6 border border-[#DFDFDF]">
               <div className="flex justify-between items-center mb-3">
-                <span className="text-sm font-bold text-black">{r.name}</span>
-                <span className="text-[10px] text-gray-500 font-bold px-2 py-1 border border-[#DFDFDF] bg-white">{r.variant}</span>
+                <span className="text-xs sm:text-sm font-bold text-black">{r.name}</span>
+                <span className="text-[9px] sm:text-[10px] text-gray-500 font-bold px-2 py-1 border border-[#DFDFDF] bg-white">{r.variant}</span>
               </div>
-              <div className="text-[#fdbc00] text-sm mb-2 tracking-widest">★★★★★</div>
-              <p className="text-sm text-gray-700 italic">"{r.text}"</p>
+              <div className="text-[#fdbc00] text-xs sm:text-sm mb-2 tracking-widest">★★★★★</div>
+              <p className="text-xs sm:text-sm text-gray-700 italic">"{r.text}"</p>
             </div>
           ))}
         </div>
@@ -438,23 +441,26 @@ function SocialProof() {
   );
 }
 
+// ==========================================
+// PRO TIPS
+// ==========================================
 function ProTips() {
   return (
-    <section className="py-16 bg-[#F6F6F6] border-b border-[#DFDFDF]">
+    <section className="py-12 sm:py-16 bg-[#F6F6F6] border-b border-[#DFDFDF] w-full overflow-hidden">
       <div className="mx-auto max-w-5xl px-4 text-center">
-        <h2 className="text-2xl sm:text-3xl font-bold text-black mb-8">Przygotowanie i Jazda</h2>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6">
-          <div className="bg-white p-6 border border-[#DFDFDF]">
-            <h3 className="text-sm font-bold text-black mb-2">01. Rozpakuj i sprawdź</h3>
-            <p className="text-xs text-gray-600">Wyjmij ją z pudełka kolekcjonerskiego i przygotuj na pierwszą jazdę.</p>
+        <h2 className="text-2xl sm:text-3xl font-bold text-black mb-6 sm:mb-8">Przygotowanie i Jazda</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6">
+          <div className="bg-white p-5 sm:p-6 border border-[#DFDFDF]">
+            <h3 className="text-xs sm:text-sm font-bold text-black mb-2">01. Rozpakuj i sprawdź</h3>
+            <p className="text-[10px] sm:text-xs text-gray-600">Wyjmij ją z pudełka kolekcjonerskiego i przygotuj na pierwszą jazdę.</p>
           </div>
-          <div className="bg-white p-6 border border-[#DFDFDF]">
-            <h3 className="text-sm font-bold text-[#FF4000] mb-2">02. Mikro-Tuning</h3>
-            <p className="text-xs text-gray-600">Użyj dołączonego mini-narzędzia, aby dostosować dokręcenie kółek do własnych preferencji.</p>
+          <div className="bg-white p-5 sm:p-6 border border-[#DFDFDF]">
+            <h3 className="text-xs sm:text-sm font-bold text-[#FF4000] mb-2">02. Mikro-Tuning</h3>
+            <p className="text-[10px] sm:text-xs text-gray-600">Użyj dołączonego mini-narzędzia, aby dostosować dokręcenie kółek do własnych preferencji.</p>
           </div>
-          <div className="bg-white p-6 border border-[#DFDFDF]">
-            <h3 className="text-sm font-bold text-black mb-2">03. Uderz na Park</h3>
-            <p className="text-xs text-gray-600">Zacznij od bunny hopów i przejdź do tailwhipów. Oznacz nas na TikToku, aby zostać udostępnionym!</p>
+          <div className="bg-white p-5 sm:p-6 border border-[#DFDFDF]">
+            <h3 className="text-xs sm:text-sm font-bold text-black mb-2">03. Uderz na Park</h3>
+            <p className="text-[10px] sm:text-xs text-gray-600">Zacznij od bunny hopów i przejdź do tailwhipów. Oznacz nas na TikToku, aby zostać udostępnionym!</p>
           </div>
         </div>
       </div>
@@ -462,26 +468,29 @@ function ProTips() {
   );
 }
 
+// ==========================================
+// FINAL CLOSE
+// ==========================================
 function FinalCloseSection({ quantity, setQuantity, variant }: any) {
   return (
-    <section className="relative py-20 bg-white">
+    <section className="relative py-16 sm:py-20 bg-white w-full overflow-hidden">
       <div className="mx-auto max-w-lg px-4 text-center relative z-10">
-        <h2 className="text-3xl sm:text-4xl font-bold text-black mb-6 uppercase">Gotowy do jazdy?</h2>
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-black mb-6 uppercase">Gotowy do jazdy?</h2>
         
-        <div className="bg-[#F6F6F6] p-6 border-2 border-black">
+        <div className="bg-[#F6F6F6] p-5 sm:p-6 border-2 border-black">
           <div className="flex items-center justify-between bg-white p-3 border border-[#DFDFDF] mb-6">
-            <span className="text-sm font-bold text-black">Ilość:</span>
+            <span className="text-xs sm:text-sm font-bold text-black">Ilość:</span>
             <div className="flex items-center gap-2">
-              <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-10 h-10 border border-black bg-[#F6F6F6] text-black font-bold hover:bg-black hover:text-white transition">−</button>
-              <span className="text-base font-bold text-black w-8 text-center">{quantity}</span>
-              <button onClick={() => setQuantity(quantity + 1)} className="w-10 h-10 border border-black bg-[#F6F6F6] text-black font-bold hover:bg-black hover:text-white transition">+</button>
+              <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-8 h-8 sm:w-10 sm:h-10 border border-black bg-[#F6F6F6] text-black font-bold hover:bg-black hover:text-white transition">−</button>
+              <span className="text-sm sm:text-base font-bold text-black w-6 sm:w-8 text-center">{quantity}</span>
+              <button onClick={() => setQuantity(quantity + 1)} className="w-8 h-8 sm:w-10 sm:h-10 border border-black bg-[#F6F6F6] text-black font-bold hover:bg-black hover:text-white transition">+</button>
             </div>
           </div>
 
           <form action="/api/checkout_sessions" method="POST">
             <input type="hidden" name="quantity" value={quantity} />
             <input type="hidden" name="variantId" value={variant.id} />
-            <button type="submit" className="w-full py-4 bg-[#FFF200] hover:bg-black text-black hover:text-white border-2 border-black font-bold text-sm uppercase tracking-wider transition-colors duration-300">
+            <button type="submit" className="w-full py-3 sm:py-4 bg-[#FFF200] hover:bg-black text-black hover:text-white border-2 border-black font-bold text-xs sm:text-sm uppercase tracking-wider transition-colors duration-300">
               Kup teraz - {(variant.price * quantity).toFixed(2)} zł
             </button>
           </form>
@@ -491,34 +500,40 @@ function FinalCloseSection({ quantity, setQuantity, variant }: any) {
   );
 }
 
+// ==========================================
+// STICKY CTA
+// ==========================================
 function StickyCTA({ quantity, setQuantity, variant, isVisible }: any) {
   return (
     <div 
-      className={`fixed bottom-0 inset-x-0 z-50 bg-white border-t-2 border-black px-4 py-3 transition-transform duration-300 transform shadow-[0_-4px_10px_rgba(0,0,0,0.05)] ${
+      className={`fixed bottom-0 inset-x-0 z-50 bg-white border-t-2 border-black px-2 sm:px-4 py-2 sm:py-3 transition-transform duration-300 transform shadow-[0_-4px_10px_rgba(0,0,0,0.05)] w-full ${
         isVisible ? 'translate-y-0' : 'translate-y-full pointer-events-none'
       }`}
     >
-      <div className="mx-auto max-w-7xl flex items-center justify-between gap-4">
-        <div className="flex items-center gap-3 shrink-0">
-          <img src={variant.image} alt="" className="w-10 h-10 object-cover border border-[#DFDFDF]" />
-          <div className="hidden xs:block">
-            <span className="text-xs font-bold text-black block uppercase">{variant.badge}</span>
+      <div className="mx-auto max-w-7xl flex items-center justify-between gap-2 sm:gap-4">
+        {/* Левая часть: Картинка и цена */}
+        <div className="flex items-center gap-2 shrink-0 max-w-[45%]">
+          <img src={variant.image} alt="" className="w-10 h-10 object-cover border border-[#DFDFDF] hidden xs:block" />
+          <div className="min-w-0">
+            <span className="text-[10px] sm:text-xs font-bold text-black block uppercase truncate">{variant.badge}</span>
             <span className="text-[10px] text-gray-500 block font-bold">{(variant.price * quantity).toFixed(2)} zł</span>
           </div>
         </div>
 
-        <div className="flex items-center gap-2 flex-1 justify-end">
-          <div className="flex items-center bg-white border border-black h-10 shrink-0">
-            <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-8 h-full text-black font-bold hover:bg-gray-100">−</button>
-            <span className="w-6 text-center text-xs font-bold text-black">{quantity}</span>
-            <button onClick={() => setQuantity(quantity + 1)} className="w-8 h-full text-black font-bold hover:bg-gray-100">+</button>
+        {/* Правая часть: Селектор и кнопка */}
+        <div className="flex items-center gap-1 sm:gap-2 flex-1 justify-end min-w-0">
+          <div className="flex items-center bg-white border border-black h-8 sm:h-10 shrink-0">
+            <button onClick={() => setQuantity(Math.max(1, quantity - 1))} className="w-6 sm:w-8 h-full text-black font-bold hover:bg-gray-100 text-sm sm:text-base">−</button>
+            <span className="w-4 sm:w-6 text-center text-[10px] sm:text-xs font-bold text-black">{quantity}</span>
+            <button onClick={() => setQuantity(quantity + 1)} className="w-6 sm:w-8 h-full text-black font-bold hover:bg-gray-100 text-sm sm:text-base">+</button>
           </div>
 
           <form action="/api/checkout_sessions" method="POST" className="shrink-0">
             <input type="hidden" name="quantity" value={quantity} />
             <input type="hidden" name="variantId" value={variant.id} />
-            <button type="submit" className="h-10 px-4 bg-[#FFF200] hover:bg-black text-black hover:text-white border border-black font-bold text-xs uppercase tracking-wider transition-colors">
-              Kup Teraz
+            <button type="submit" className="h-8 sm:h-10 px-2 sm:px-4 bg-[#FFF200] hover:bg-black text-black hover:text-white border border-black font-bold text-[9px] sm:text-xs uppercase tracking-wider transition-colors whitespace-nowrap">
+              <span className="hidden sm:inline">Kup Teraz</span>
+              <span className="sm:hidden">Kup</span>
             </button>
           </form>
         </div>
